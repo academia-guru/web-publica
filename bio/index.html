@@ -4,64 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andrea Castro | Enlaces Estratégicos GURU SST</title>
-   
+
     <!-- Favicon / Icono de pestaña (Firma de Andrea Castro) -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/academia-guru/imagenes-guru/main/firma-andrea.png">
-   
-    <!-- Google Fonts -->
+
+    <!-- Google Fonts Oficiales del Ecosistema GURU -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-   
-    <!-- Tailwind CSS (CDN) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-   
-    <!-- FontAwesome para Iconos -->
+
+    <!-- FontAwesome 6.4.0 para Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-
-    <!-- Configuración del Ecosistema GURU en Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        guru: {
-                            navy: '#00355a',     /* Azul Profundo */
-                            electric: '#439ae7', /* Azul Eléctrico */
-                            cyan: '#00f3ff',     /* Cyan Neón */
-                            green: '#39ff14',    /* Verde Neón */
-                            red: '#ff0000',      /* Rojo YouTube */
-                            darkBg: '#090d16',   /* Fondo Cyber */
-                            cardBg: 'rgba(19, 28, 46, 0.45)' /* Cristal Translúcido */
-                        }
-                    },
-                    fontFamily: {
-                        montserrat: ['Montserrat', 'sans-serif'],
-                        poppins: ['Poppins', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'neon-cyan': '0 0 15px rgba(0, 243, 255, 0.3)',
-                        'neon-green': '0 0 15px rgba(57, 255, 20, 0.3)',
-                        'neon-red': '0 0 15px rgba(255, 0, 0, 0.4)',
-                        'glass': '0 8px 32px 0 rgba(9, 13, 22, 0.5)'
-                    }
-                }
-            }
-        }
-    </script>
-
-
+    <!-- ========================================================================= -->
+    <!-- ⚡ ARQUITECTURA DE ARCHIVO ÚNICO: CSS COMPILADO IN SITU (CERO CDN / <300ms) -->
+    <!-- ========================================================================= -->
     <style>
-        body, html {
+        /* 1. VARIABLES DE MARCA Y RESET PREFLIGHT */
+        :root {
+            --guru-navy: #00355a;
+            --guru-electric: #439ae7;
+            --guru-cyan: #00f3ff;
+            --guru-green: #39ff14;
+            --guru-red: #ff0000;
+            --guru-darkBg: #090d16;
+            --guru-cardBg: rgba(19, 28, 46, 0.45);
+        }
+
+        *, ::before, ::after {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #1e293b;
+        }
+
+        html {
             margin: 0;
             padding: 0;
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            font-family: 'Poppins', sans-serif;
             background-color: #090d16;
+            color: #ffffff;
+            width: 100%;
+            max-width: 100%;
             overflow-x: hidden;
         }
 
+        body {
+            margin: 0;
+            padding: 0;
+            line-height: inherit;
+            background-color: #090d16;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
 
-        /* Lienzo de constelaciones interactivas */
+        h1, h2, h3, h4, h5, h6 {
+            font-size: inherit;
+            font-weight: inherit;
+            margin: 0;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit;
+        }
+
+        img, svg, video, canvas, audio, iframe, embed, object {
+            display: block;
+            vertical-align: middle;
+        }
+
+        img, video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        ::selection {
+            background-color: #00f3ff;
+            color: #00355a;
+        }
+
+        /* 2. COMPONENTES INTERACTIVOS GURU OS (Ubicados antes de utilidades para respetar cascada) */
         #constellation-canvas {
             position: fixed;
             width: 100%;
@@ -72,8 +105,6 @@
             pointer-events: auto;
         }
 
-
-        /* Cristal con desenfoque de fondo premium */
         .glass-panel {
             background: rgba(19, 28, 46, 0.45);
             backdrop-filter: blur(12px);
@@ -81,37 +112,34 @@
             border: 1px solid rgba(0, 243, 255, 0.15);
         }
 
-
-        /* Botón Multilink con brillo progresivo */
         .multilink-btn {
             background: rgba(19, 28, 46, 0.6);
             border: 1px solid rgba(0, 243, 255, 0.2);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         .multilink-btn:hover {
             border-color: #00f3ff;
             background: rgba(0, 53, 90, 0.4);
             transform: translateY(-3px) scale(1.01);
             box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
         }
+
         .multilink-btn:active {
             transform: scale(0.98);
         }
 
-
-        /* Botón de YouTube con hover rojo característico */
         .youtube-btn-hover:hover {
             border-color: #ff0000 !important;
             background: rgba(255, 0, 0, 0.1) !important;
             box-shadow: 0 0 20px rgba(255, 0, 0, 0.4) !important;
         }
 
-
-        /* Aro de luz neón giratorio para el avatar de Andrea */
         @keyframes rotate-neon {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
         .avatar-glow::after {
             content: '';
             position: absolute;
@@ -121,54 +149,222 @@
             animation: rotate-neon 6s linear infinite;
             z-index: 0;
         }
+
+        /* 3. POSICIONAMIENTO Y LAYOUT */
+        .fixed { position: fixed; }
+        .relative { position: relative; }
+
+        .top-\[-20\%\] { top: -20%; }
+        .left-\[-20\%\] { left: -20%; }
+        .bottom-\[-20\%\] { bottom: -20%; }
+        .right-\[-20\%\] { right: -20%; }
+
+        .z-0 { z-index: 0; }
+        .z-10 { z-index: 10; }
+
+        .block { display: block; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .shrink-0 { flex-shrink: 0; }
+
+        .gap-2 { gap: 0.5rem; }
+        .gap-4 { gap: 1rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+
+        /* 4. DIMENSIONES */
+        .w-10 { width: 2.5rem; }
+        .w-auto { width: auto; }
+        .w-full { width: 100%; }
+        .w-\[500px\] { width: 500px; }
+
+        .max-w-xs { max-width: 20rem; }
+        .max-w-md { max-width: 28rem; }
+
+        .h-10 { height: 2.5rem; }
+        .h-16 { height: 4rem; }
+        .h-\[500px\] { height: 500px; }
+        .min-h-screen { min-height: 100vh; }
+
+        /* 5. ESPACIADOS (PADDING & MARGIN) */
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+        .pr-2 { padding-right: 0.5rem; }
+
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mr-1 { margin-right: 0.25rem; }
+
+        /* 6. TIPOGRAFÍA */
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+
+        .text-\[8px\] { font-size: 8px; }
+        .text-\[9px\] { font-size: 9px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+
+        .leading-relaxed { line-height: 1.625; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .uppercase { text-transform: uppercase; }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+
+        /* 7. COLORES DE TEXTO Y FONDOS */
+        .text-white { color: #ffffff; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-950 { color: #020617; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-purple-400 { color: #c084fc; }
+        .text-red-500 { color: #ef4444; }
+        .text-guru-cyan { color: #00f3ff; }
+        .text-guru-electric { color: #439ae7; }
+        .text-guru-darkBg { color: #090d16; }
+
+        .bg-black { background-color: #000000; }
+        .bg-slate-950 { background-color: #020617; }
+        .bg-guru-cyan\/5 { background-color: rgba(0, 243, 255, 0.05); }
+        .bg-guru-cyan\/15 { background-color: rgba(0, 243, 255, 0.15); }
+        .bg-guru-electric\/5 { background-color: rgba(67, 154, 231, 0.05); }
+        .bg-guru-electric\/15 { background-color: rgba(67, 154, 231, 0.15); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+        .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+        .bg-purple-500\/10 { background-color: rgba(168, 85, 247, 0.1); }
+        .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.15); }
+        .bg-red-600\/15 { background-color: rgba(220, 38, 38, 0.15); }
+
+        /* 8. BORDES Y RADIOS */
+        .rounded { border-radius: 0.25rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        .border { border-width: 1px; }
+        .border-\[\#00f3ff\]\/20 { border-color: rgba(0, 243, 255, 0.2); }
+        .border-guru-cyan\/30 { border-color: rgba(0, 243, 255, 0.3); }
+        .border-guru-electric\/30 { border-color: rgba(67, 154, 231, 0.3); }
+        .border-amber-500\/20 { border-color: rgba(245, 158, 11, 0.2); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+        .border-purple-500\/20 { border-color: rgba(168, 85, 247, 0.2); }
+        .border-purple-500\/30 { border-color: rgba(168, 85, 247, 0.3); }
+        .border-red-500\/30 { border-color: rgba(239, 68, 68, 0.3); }
+
+        /* 9. SOMBRAS, FILTROS Y UTILIDADES VISUALES */
+        .opacity-70 { opacity: 0.7; }
+        .overflow-hidden { overflow: hidden; }
+        .object-contain { object-fit: contain; }
+        .pointer-events-none { pointer-events: none; }
+
+        .blur-\[150px\] { filter: blur(150px); }
+        .drop-shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.4\)\] { filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.4)); }
+
+        .shadow-neon-cyan { box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); }
+        .shadow-neon-green { box-shadow: 0 0 15px rgba(57, 255, 20, 0.3); }
+        .shadow-neon-red { box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); }
+        .shadow-glass { box-shadow: 0 8px 32px 0 rgba(9, 13, 22, 0.5); }
+        .shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.15\)\] { box-shadow: 0 0 15px rgba(0, 243, 255, 0.15); }
+
+        /* 10. TRANSICIONES, ANIMACIONES Y ESTADOS HOVER / GROUP-HOVER */
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .transition-colors {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        .duration-500 { transition-duration: 500ms; }
+
+        @keyframes pulse {
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+        .hover\:border-\[\#00f3ff\]\/50:hover { border-color: rgba(0, 243, 255, 0.5); }
+        .hover\:shadow-\[0_0_25px_rgba\(0\,243\,255\,0\.3\)\]:hover { box-shadow: 0 0 25px rgba(0, 243, 255, 0.3); }
+
+        .group:hover .group-hover\:bg-guru-cyan { background-color: #00f3ff; }
+        .group:hover .group-hover\:bg-guru-electric { background-color: #439ae7; }
+        .group:hover .group-hover\:bg-amber-500 { background-color: #f59e0b; }
+        .group:hover .group-hover\:bg-purple-500 { background-color: #a855f7; }
+        .group:hover .group-hover\:bg-\[\#ff0000\] { background-color: #ff0000; }
+
+        .group:hover .group-hover\:text-white { color: #ffffff; }
+        .group:hover .group-hover\:text-slate-950 { color: #020617; }
+        .group:hover .group-hover\:text-guru-cyan { color: #00f3ff; }
+        .group:hover .group-hover\:text-guru-darkBg { color: #090d16; }
+        .group:hover .group-hover\:text-\[\#ff0000\] { color: #ff0000; }
+
+        .group:hover .group-hover\:shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.6\)\] { box-shadow: 0 0 15px rgba(0, 243, 255, 0.6); }
+        .group:hover .group-hover\:shadow-\[0_0_15px_rgba\(197\,160\,89\,0\.7\)\] { box-shadow: 0 0 15px rgba(197, 160, 89, 0.7); }
+        .group:hover .group-hover\:shadow-\[0_0_15px_rgba\(168\,85\,247\,0\.5\)\] { box-shadow: 0 0 15px rgba(168, 85, 247, 0.5); }
+        .group:hover .group-hover\:shadow-\[0_0_15px_rgba\(255\,0\,0\,0\.6\)\] { box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
     </style>
 </head>
-<body class="font-poppins text-white antialiased min-h-screen flex flex-col items-center justify-between relative py-12 px-4 selection:bg-guru-cyan selection:text-guru-navy">
-
+<body class="font-poppins text-white antialiased min-h-screen flex flex-col items-center justify-between relative py-12 px-4">
 
     <!-- CANVAS INTERACTIVO DE RED NEURONAL -->
     <canvas id="constellation-canvas"></canvas>
-
 
     <!-- Luces ambientales de fondo -->
     <div class="fixed top-[-20%] left-[-20%] w-[500px] h-[500px] bg-guru-cyan/5 rounded-full blur-[150px] pointer-events-none z-0"></div>
     <div class="fixed bottom-[-20%] right-[-20%] w-[500px] h-[500px] bg-guru-electric/5 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-
     <!-- CONTENEDOR PRINCIPAL CENTRALIZADO -->
     <main class="w-full max-w-md relative z-10 flex flex-col items-center">
 
-
         <!-- 1. PERFIL MAESTRO DE ANDREA CASTRO CON VIDEO INTEGRADO -->
         <section class="text-center mb-8 flex flex-col items-center w-full">
-            
+
             <!-- Contenedor con Borde Láser Delgado "Efecto WOW" (GURU OS Standard) -->
             <div class="relative w-full rounded-2xl overflow-hidden border border-[#00f3ff]/20 shadow-[0_0_15px_rgba(0,243,255,0.15)] bg-slate-950 p-1 mb-6 hover:border-[#00f3ff]/50 hover:shadow-[0_0_25px_rgba(0,243,255,0.3)] transition-all duration-500">
-                
+
                 <!-- Contenedor Responsivo 16:9 para evitar saltos o desbordes en móviles -->
                 <div class="relative w-full overflow-hidden rounded-xl bg-black" style="padding-top: 56.25%;">
-                    <iframe src="https://iframe.mediadelivery.net/embed/471618/067d1384-a8bc-4cc1-b385-3bac8d8de4d0?autoplay=false&loop=false&muted=false&preload=true&responsive=true" 
-                            loading="lazy" 
-                            style="border:0; position:absolute; top:0; left:0; height:100%; width:100%;" 
-                            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;" 
+                    <iframe src="https://iframe.mediadelivery.net/embed/471618/067d1384-a8bc-4cc1-b385-3bac8d8de4d0?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+                            loading="lazy"
+                            style="border:0; position:absolute; top:0; left:0; height:100%; width:100%;"
+                            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;"
                             allowfullscreen="true">
                     </iframe>
                 </div>
-                
+
             </div>
 
-           
             <h1 class="font-montserrat font-extrabold text-2xl text-white uppercase tracking-wider">Andrea Castro</h1>
-            <p class="text-[10px] text-guru-cyan font-bold uppercase tracking-widest mt-1"><i class="fa-solid fa-bolt animate-pulse"></i> Consultoría SST & Automatización IA</p>
+            <p class="text-[10px] text-guru-cyan font-bold uppercase tracking-widest mt-1"><i class="fa-solid fa-bolt animate-pulse"></i> Consultoría SST &amp; Automatización IA</p>
             <p class="text-xs text-slate-400 max-w-xs mt-3 leading-relaxed">
                 Ayudo a empresas y prevencionistas a optimizar el trabajo operativo en SST usando herramientas inteligentes.
             </p>
         </section>
 
-
         <!-- 2. BOTONERA DE ENLACES ESTRATÉGICOS -->
         <section class="w-full space-y-4 mb-10">
-
 
             <!-- ENLACE 1: AGENDAR CONSULTORÍA B2B (Corporativo) -->
             <a href="https://andreacastrosst.com/"
@@ -176,7 +372,7 @@
                class="multilink-btn w-full p-4 rounded-2xl flex items-center justify-between relative overflow-hidden group shadow-glass"
                onclick="playSound('pop')">
                 <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-guru-cyan/15 border border-guru-cyan/30 flex items-center justify-center text-guru-cyan transition-all group-hover:bg-guru-cyan group-hover:text-guru-darkBg group-hover:shadow-[0_0_15px_rgba(0,243,255,0.6)]">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-guru-cyan/15 border border-guru-cyan/30 flex items-center justify-center text-guru-cyan transition-all group-hover:bg-guru-cyan group-hover:text-guru-darkBg group-hover:shadow-[0_0_15px_rgba(0,243,255,0.6)]">
                         <i class="fa-solid fa-building-circle-check text-base"></i>
                     </div>
                     <div class="text-left">
@@ -184,16 +380,15 @@
                         <span class="text-[10px] text-slate-400 block mt-0.5">Diseño e Implementación de SG-SST, PESV y Auditorías SG.</span>
                     </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-guru-cyan transition-colors mr-1"></i>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-guru-cyan transition-colors mr-1 shrink-0"></i>
             </a>
-
 
             <!-- ENLACE 2: PRESENTACIÓN DE LA ACADEMIA (Ventas) -->
             <a href="https://andreacastrosst.com/ecosistema/"
                class="multilink-btn w-full p-4 rounded-2xl flex items-center justify-between relative overflow-hidden group shadow-glass"
                onclick="playSound('pop')">
                 <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-guru-electric/15 border border-guru-electric/30 flex items-center justify-center text-guru-electric transition-all group-hover:bg-guru-electric group-hover:text-white">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-guru-electric/15 border border-guru-electric/30 flex items-center justify-center text-guru-electric transition-all group-hover:bg-guru-electric group-hover:text-white">
                         <i class="fa-solid fa-graduation-cap text-base"></i>
                     </div>
                     <div class="text-left">
@@ -201,26 +396,27 @@
                         <span class="text-[10px] text-slate-400 block mt-0.5">Cursos, Diplomados, Talleres, Herramientas IA, Acompañamiento.</span>
                     </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-guru-cyan transition-colors mr-1"></i>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-guru-cyan transition-colors mr-1 shrink-0"></i>
             </a>
-<!-- ENLACE 3: KIT SST GRATUITO (Captura de Leads y Prospección) -->
-      <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20quiero%20descargar%20mi%20Kit%20SST%20Gratuito%20para%20aprender%20a%20cobrar%20y%20organizar%20mi%20implementaci%C3%B3n."
-         target="_blank"
-         class="multilink-btn w-full p-4 rounded-2xl flex items-center justify-between relative overflow-hidden group shadow-glass border-amber-500/20"
-         onclick="playSound('pop')">
-        <div class="flex items-center gap-4">
-          <!-- Icono con efecto Cyber-Glow Dorado/Ámbar de GURU OS -->
-          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 transition-all group-hover:bg-amber-500 group-hover:text-slate-950 group-hover:shadow-[0_0_15px_rgba(197,160,89,0.7)]">
-            <i class="fa-solid fa-box-open text-base"></i>
-          </div>
-          <div class="text-left">
-            <h4 class="font-montserrat font-bold text-xs text-white uppercase tracking-wider">Kit SST Gratuito</h4>
-            <span class="text-[10px] text-slate-400 block mt-0.5 leading-relaxed pr-2">Calculadora de tarifas, propuestas inteligentes, Mapa de Ruta SG-SST 26 pasos sin enredos, material de Apoyo.</span>
-          </div>
-        </div>
-        <!-- Badge pulsante de regalo de alta visibilidad -->
-        <span class="px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[8px] font-black rounded uppercase tracking-wider mr-1 animate-pulse shrink-0">REGALO</span>
-      </a>
+
+            <!-- ENLACE 3: KIT SST GRATUITO (Captura de Leads y Prospección) -->
+            <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20quiero%20descargar%20mi%20Kit%20SST%20Gratuito%20para%20aprender%20a%20cobrar%20y%20organizar%20mi%20implementaci%C3%B3n."
+               target="_blank"
+               class="multilink-btn w-full p-4 rounded-2xl flex items-center justify-between relative overflow-hidden group shadow-glass border-amber-500/20"
+               onclick="playSound('pop')">
+                <div class="flex items-center gap-4">
+                    <!-- Icono con efecto Cyber-Glow Dorado/Ámbar de GURU OS -->
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 transition-all group-hover:bg-amber-500 group-hover:text-slate-950 group-hover:shadow-[0_0_15px_rgba(197,160,89,0.7)]">
+                        <i class="fa-solid fa-box-open text-base"></i>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="font-montserrat font-bold text-xs text-white uppercase tracking-wider">Kit SST Gratuito</h4>
+                        <span class="text-[10px] text-slate-400 block mt-0.5 leading-relaxed pr-2">Calculadora de tarifas, propuestas inteligentes, Mapa de Ruta SG-SST 26 pasos sin enredos, material de Apoyo.</span>
+                    </div>
+                </div>
+                <!-- Badge pulsante de regalo de alta visibilidad -->
+                <span class="px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[8px] font-black rounded uppercase tracking-wider mr-1 animate-pulse shrink-0">REGALO</span>
+            </a>
 
             <!-- ENLACE 4: CHATEAR CON TITÁN BOT SST (IA) -->
             <a href="https://wa.me/573227519132?text=Hola%20Tit%C3%A1n%20Bot%2C%20quiero%20ver%20el%20men%C3%BA%20de%20consultas%20y%20opciones%20disponibles"
@@ -228,24 +424,24 @@
                class="multilink-btn w-full p-4 rounded-2xl flex items-center justify-between relative overflow-hidden group shadow-glass"
                onclick="playSound('pop')">
                 <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 transition-all group-hover:bg-purple-500 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 transition-all group-hover:bg-purple-500 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(168,85,247,0.5)]">
                         <i class="fa-solid fa-robot text-base"></i>
                     </div>
                     <div class="text-left">
                         <h4 class="font-montserrat font-bold text-xs text-white uppercase tracking-wider">Chatear con Titán Bot SST</h4>
-                        <span class="text-[10px] text-slate-400 block mt-0.5">Pregúntale al Consultor Experto SST  con IA en WhatsApp.</span>
+                        <span class="text-[10px] text-slate-400 block mt-0.5">Pregúntale al Consultor Experto SST con IA en WhatsApp.</span>
                     </div>
                 </div>
-                <span class="px-2 py-0.5 bg-purple-500/10 text-purple-400 border border-purple-500/20 text-[8px] font-black rounded uppercase tracking-wider mr-1 animate-pulse">INTELIGENTE</span>
+                <span class="px-2 py-0.5 bg-purple-500/10 text-purple-400 border border-purple-500/20 text-[8px] font-black rounded uppercase tracking-wider mr-1 animate-pulse shrink-0">INTELIGENTE</span>
             </a>
 
-            <!-- ENLACE 5: CANAL DE YOUTUBE (NUEVO BOTÓN SOLICITADO) -->
+            <!-- ENLACE 5: CANAL DE YOUTUBE -->
             <a href="https://www.youtube.com/@AndreaCastroSST"
                target="_blank"
                class="multilink-btn youtube-btn-hover w-full p-4 rounded-2xl flex items-center justify-between relative overflow-hidden group shadow-glass"
                onclick="playSound('pop')">
                 <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 transition-all group-hover:bg-[#ff0000] group-hover:text-white group-hover:shadow-[0_0_15px_rgba(255,0,0,0.6)]">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 transition-all group-hover:bg-[#ff0000] group-hover:text-white group-hover:shadow-[0_0_15px_rgba(255,0,0,0.6)]">
                         <i class="fa-brands fa-youtube text-base"></i>
                     </div>
                     <div class="text-left">
@@ -253,42 +449,39 @@
                         <span class="text-[10px] text-slate-400 block mt-0.5">De la teoría a la práctica.</span>
                     </div>
                 </div>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-[#ff0000] transition-colors mr-1"></i>
+                <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-[#ff0000] transition-colors mr-1 shrink-0"></i>
             </a>
-
 
         </section>
 
-
         <!-- 3. BRANDING UNIFICADO DE COEXISTENCIA -->
         <div class="text-center opacity-70 flex flex-col items-center gap-2">
-           <img src="/img/logo-guru.png" alt="Logo GURU SST" class="h-16 w-auto object-contain drop-shadow-[0_0_15px_rgba(0,243,255,0.4)]">
-      <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Ecosistema integral inteligente SST</p>
+            <img src="/img/logo-guru.png"
+                 alt="Logo GURU SST"
+                 class="h-16 w-auto object-contain drop-shadow-[0_0_15px_rgba(0,243,255,0.4)]"
+                 onerror="this.onerror=null; this.src='https://placehold.co/160x64/090d16/00f3ff?text=GURU+SST';">
+            <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Ecosistema integral inteligente SST</p>
         </div>
 
-
     </main>
-
 
     <!-- FOOTER SIMPLE -->
     <footer class="relative z-10 text-center text-[9px] text-slate-600 font-semibold tracking-wider uppercase mt-8">
         &copy; 2026 Andrea Castro | GURU SST. Todos los derechos reservados.
     </footer>
 
-
     <!-- LÓGICA DE INTERACTIVIDAD & EFECTOS -->
     <script>
         // --- 1. CONFIGURACIÓN DEL CANVAS DE CONSTELACIONES INTERACTIVAS ---
         const canvas = document.getElementById('constellation-canvas');
         const ctx = canvas.getContext('2d');
-       
+
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
-       
+
         const numNodes = window.innerWidth < 640 ? 20 : 40;
         const nodes = [];
         let mouse = { x: null, y: null, maxDistance: 120 };
-
 
         class Node {
             constructor() {
@@ -312,7 +505,6 @@
             }
         }
 
-
         function initNodes() {
             nodes.length = 0;
             for (let i = 0; i < numNodes; i++) {
@@ -320,14 +512,12 @@
             }
         }
 
-
         function drawLines() {
             for (let i = 0; i < nodes.length; i++) {
                 for (let j = i + 1; j < nodes.length; j++) {
                     const dx = nodes[i].x - nodes[j].x;
                     const dy = nodes[i].y - nodes[j].y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
-
 
                     if (dist < 100) {
                         ctx.beginPath();
@@ -339,13 +529,11 @@
                     }
                 }
 
-
-                // Líneas al mouse
+                // Líneas interactivas al cursor / dedo
                 if (mouse.x !== null && mouse.y !== null) {
                     const dx = nodes[i].x - mouse.x;
                     const dy = nodes[i].y - mouse.y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
-
 
                     if (dist < mouse.maxDistance) {
                         ctx.beginPath();
@@ -359,7 +547,6 @@
             }
         }
 
-
         function animate() {
             ctx.clearRect(0, 0, width, height);
             nodes.forEach(node => {
@@ -370,15 +557,13 @@
             requestAnimationFrame(animate);
         }
 
-
         window.addEventListener('resize', () => {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
             initNodes();
         });
 
-
-        // Eventos de interacción táctil/ratón
+        // Eventos de interacción táctil y ratón
         window.addEventListener('mousemove', (e) => {
             mouse.x = e.clientX;
             mouse.y = e.clientY;
@@ -392,17 +577,15 @@
                 mouse.x = e.touches[0].clientX;
                 mouse.y = e.touches[0].clientY;
             }
-        });
+        }, { passive: true });
         window.addEventListener('touchend', () => {
             mouse.x = null;
             mouse.y = null;
         });
 
-
         // Arrancar animación
         initNodes();
         animate();
-
 
         // --- 2. SINTETIZADOR DE SONIDOS (Web Audio API) ---
         let audioCtx;
@@ -411,7 +594,7 @@
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             }
         }
-       
+
         function playSound(type) {
             try {
                 initAudio();
@@ -420,14 +603,15 @@
                 const gain = audioCtx.createGain();
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-               
+
                 if (type === 'pop') {
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(600, audioCtx.currentTime);
                     osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
                     gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
                     gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.1);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
                 }
             } catch (e) {}
         }
