@@ -1,80 +1,141 @@
-
-
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andrea Castro | Consultoría SST Élite & Sistemas Inteligentes</title>
-   
-    <!-- Favicon / Icona de pestana (Sinatura de Andrea Castro) -->
+
+    <!-- Favicon Oficial (Firma de Andrea Castro) -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/academia-guru/imagenes-guru/main/firma-andrea_fondo_oscuro.png">
-   
-    <!-- Fontes de Google -->
+
+    <!-- Fuentes Oficiales del Ecosistema GURU -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-   
-    <!-- Tailwind CSS (CDN) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-   
-    <!-- FontAwesome para Iconas -->
+
+    <!-- FontAwesome 6.4.0 para Iconografía -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-
-
-
-    <!-- Configuración de Estilos GURU OS -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        guru: {
-                            navy: '#00355a',     /* Azul Profundo */
-                            electric: '#439ae7', /* Azul Eléctrico */
-                            cyan: '#00f3ff',     /* Cyan Neón */
-                            green: '#39ff14',    /* Verde Neón */
-                            red: '#ff3131',      /* Vermello Neón */
-                            darkBg: '#090d16',   /* Fondo Ultra Escuro */
-                            cardBg: '#131c2e'    /* Tarxeta de Cristal */
-                        }
-                    },
-                    fontFamily: {
-                        montserrat: ['Montserrat', 'sans-serif'],
-                        poppins: ['Poppins', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'neon-cyan': '0 0 20px rgba(0, 243, 255, 0.35)',
-                        'neon-green': '0 0 20px rgba(57, 255, 20, 0.35)',
-                        'glass': '0 8px 32px 0 rgba(9, 13, 22, 0.6)'
-                    }
-                }
-            }
-        }
-    </script>
-
-
-
-
+    <!-- ========================================================================= -->
+    <!-- ⚡ ARQUITECTURA DE ARCHIVO ÚNICO: CSS COMPILADO IN SITU (CERO CDN / <300ms) -->
+    <!-- ========================================================================= -->
     <style>
-        body {
+        /* 1. VARIABLES DE MARCA Y RESET PREFLIGHT */
+        :root {
+            --guru-navy: #00355a;
+            --guru-electric: #439ae7;
+            --guru-cyan: #00f3ff;
+            --guru-green: #39ff14;
+            --guru-red: #ff3131;
+            --guru-darkBg: #090d16;
+            --guru-cardBg: #131c2e;
+        }
+
+        *, ::before, ::after {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #1e293b;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+        }
+
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            font-family: 'Poppins', sans-serif;
             background-color: #090d16;
             color: #ffffff;
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
             overflow-x: hidden;
         }
-       
-        /* Refinamento Glassmorphism Premium */
+
+        body {
+            margin: 0;
+            padding: 0;
+            line-height: inherit;
+            background-color: #090d16;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-size: inherit;
+            font-weight: inherit;
+            margin: 0;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        ul, ol {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit;
+        }
+
+        b, strong {
+            font-weight: bolder;
+        }
+
+        button, input, optgroup, select, textarea {
+            font-family: inherit;
+            font-size: 100%;
+            line-height: inherit;
+            color: inherit;
+            margin: 0;
+            padding: 0;
+        }
+
+        button, [type='button'], [type='reset'], [type='submit'] {
+            -webkit-appearance: button;
+            background-color: transparent;
+            background-image: none;
+            cursor: pointer;
+            outline: none;
+        }
+
+        img, svg, video, canvas, audio, iframe, embed, object {
+            display: block;
+            vertical-align: middle;
+        }
+
+        img, video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        ::selection {
+            background-color: #00f3ff;
+            color: #00355a;
+        }
+
+        /* 2. COMPONENTES ESPECIALES Y MICRO-INTERACCIONES GURU OS */
+        /* (Ubicados antes de las utilidades para respetar la cascada exacta de modificadores) */
         .glass-panel {
-            background: rgba(15, 23, 35, 0.6);
+            background-color: rgba(15, 23, 35, 0.6);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(0, 243, 255, 0.1);
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
         }
-
-
-
 
         #particles-js {
             position: fixed;
@@ -86,10 +147,6 @@
             pointer-events: none;
         }
 
-
-
-
-        /* Animación de flotación para o avatar holográfico */
         @keyframes float {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-12px); }
@@ -98,10 +155,6 @@
             animation: float 6s ease-in-out infinite;
         }
 
-
-
-
-        /* Aro de luz neón xiratorio para a foto de Andrea */
         @keyframes rotate-neon {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -117,10 +170,6 @@
             opacity: 0.8;
         }
 
-
-
-
-        /* Tarxeta de Servizo con Brillo Progresivo e Micro-interacción */
         .service-card {
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
@@ -129,7 +178,10 @@
         .service-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; height: 1px;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
             background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.5), transparent);
             opacity: 0;
             transition: opacity 0.5s ease;
@@ -142,8 +194,7 @@
         .service-card:hover::before {
             opacity: 1;
         }
-       
-        /* Botón Sweep Efecto Premium */
+
         .btn-sweep {
             position: relative;
             overflow: hidden;
@@ -152,7 +203,10 @@
         .btn-sweep::after {
             content: '';
             position: absolute;
-            bottom: 0; left: 0; right: 0; top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 0;
             background: rgba(255, 255, 255, 0.1);
             z-index: -1;
             transform: scaleX(0);
@@ -163,10 +217,6 @@
             transform: scaleX(1);
         }
 
-
-
-
-        /* Gradiente de texto animado para títulos clave */
         .text-gradient-animate {
             background-size: 200% auto;
             animation: textShine 4s linear infinite;
@@ -174,173 +224,700 @@
         @keyframes textShine {
             to { background-position: 200% center; }
         }
+
+        /* 3. POSICIONAMIENTO Y DISPLAY */
+        .fixed { position: fixed; }
+        .absolute { position: absolute; }
+        .relative { position: relative; }
+        .sticky { position: sticky; }
+
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; }
+        .top-5 { top: 1.25rem; }
+        .top-12 { top: 3rem; }
+        .-top-3\.5 { top: -0.875rem; }
+        .-top-24 { top: -6rem; }
+        .-top-32 { top: -8rem; }
+        .top-\[-10\%\] { top: -10%; }
+
+        .bottom-0 { bottom: 0; }
+        .bottom-4 { bottom: 1rem; }
+        .-bottom-24 { bottom: -6rem; }
+        .bottom-\[-10\%\] { bottom: -10%; }
+
+        .left-0 { left: 0; }
+        .left-1\/2 { left: 50%; }
+        .left-\[16\%\] { left: 16%; }
+        .-left-24 { left: -6rem; }
+        .left-\[-10\%\] { left: -10%; }
+
+        .right-0 { right: 0; }
+        .right-5 { right: 1.25rem; }
+        .right-\[16\%\] { right: 16%; }
+        .-right-24 { right: -6rem; }
+        .-right-32 { right: -8rem; }
+        .right-\[-10\%\] { right: -10%; }
+
+        .-z-10 { z-index: -10; }
+        .z-0 { z-index: 0; }
+        .z-10 { z-index: 10; }
+        .z-50 { z-index: 50; }
+
+        .block { display: block; }
+        .inline { display: inline; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+
+        /* 4. FLEXBOX, GRID Y ESPACIADO ENTRE HIJOS */
+        .flex-col { flex-direction: column; }
+        .flex-col-reverse { flex-direction: column-reverse; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-stretch { align-items: stretch; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-3\.5 { gap: 0.875rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-10 { gap: 2.5rem; }
+        .gap-12 { gap: 3rem; }
+
+        .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+        /* 5. DIMENSIONES (WIDTH & HEIGHT) */
+        .w-2 { width: 0.5rem; }
+        .w-2\.5 { width: 0.625rem; }
+        .w-7 { width: 1.75rem; }
+        .w-8 { width: 2rem; }
+        .w-10 { width: 2.5rem; }
+        .w-12 { width: 3rem; }
+        .w-14 { width: 3.5rem; }
+        .w-16 { width: 4rem; }
+        .w-20 { width: 5rem; }
+        .w-56 { width: 14rem; }
+        .w-64 { width: 16rem; }
+        .w-96 { width: 24rem; }
+        .w-auto { width: auto; }
+        .w-full { width: 100%; }
+        .w-\[208px\] { width: 208px; }
+        .w-\[600px\] { width: 600px; }
+        .w-\[93\%\] { width: 93%; }
+
+        .max-w-\[400px\] { max-width: 400px; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-5xl { max-width: 64rem; }
+        .max-w-7xl { max-width: 80rem; }
+
+        .h-1 { height: 0.25rem; }
+        .h-2 { height: 0.5rem; }
+        .h-2\.5 { height: 0.625rem; }
+        .h-6 { height: 1.5rem; }
+        .h-7 { height: 1.75rem; }
+        .h-8 { height: 2rem; }
+        .h-10 { height: 2.5rem; }
+        .h-14 { height: 3.5rem; }
+        .h-20 { height: 5rem; }
+        .h-56 { height: 14rem; }
+        .h-64 { height: 16rem; }
+        .h-96 { height: 24rem; }
+        .h-full { height: 100%; }
+        .h-\[1px\] { height: 1px; }
+        .h-\[208px\] { height: 208px; }
+        .h-\[600px\] { height: 600px; }
+        .min-h-screen { min-height: 100vh; }
+
+        /* 6. PADDING Y MARGIN */
+        .p-1 { padding: 0.25rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-8 { padding-left: 2rem; padding-right: 2rem; }
+
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+
+        .pt-2 { padding-top: 0.5rem; }
+        .pt-4 { padding-top: 1rem; }
+        .pb-4 { padding-bottom: 1rem; }
+
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+        .my-5 { margin-top: 1.25rem; margin-bottom: 1.25rem; }
+
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mt-auto { margin-top: auto; }
+
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mb-16 { margin-bottom: 4rem; }
+
+        .ml-1 { margin-left: 0.25rem; }
+        .ml-1\.5 { margin-left: 0.375rem; }
+        .mr-1 { margin-right: 0.25rem; }
+
+        .scroll-mt-24 { scroll-margin-top: 6rem; }
+
+        /* 7. TIPOGRAFÍA */
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+        .font-light { font-weight: 300; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+
+        .text-\[6px\] { font-size: 6px; }
+        .text-\[8px\] { font-size: 8px; }
+        .text-\[9px\] { font-size: 9px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-\[12px\] { font-size: 12px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.375; }
+        .leading-relaxed { line-height: 1.625; }
+
+        .tracking-tighter { letter-spacing: -0.05em; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-normal { letter-spacing: 0em; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+
+        .uppercase { text-transform: uppercase; }
+        .italic { font-style: italic; }
+        .line-through { text-decoration-line: line-through; }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        .text-center { text-align: center; }
+        .text-justify { text-align: justify; }
+
+        /* 8. COLORES DE TEXTO */
+        .text-transparent { color: transparent; }
+        .text-white { color: #ffffff; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-900 { color: #0f172a; }
+        .text-slate-950 { color: #020617; }
+        .text-purple-400 { color: #c084fc; }
+        .text-amber-400 { color: #fbbf24; }
+        .text-guru-cyan { color: #00f3ff; }
+        .text-guru-electric { color: #439ae7; }
+        .text-guru-green { color: #39ff14; }
+        .text-\[\#00f3ff\] { color: #00f3ff; }
+        .text-\[\#39ff14\] { color: #39ff14; }
+
+        /* 9. FONDOS Y GRADIENTES */
+        .bg-clip-text { -webkit-background-clip: text; background-clip: text; }
+
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-950 { background-color: #020617; }
+        .bg-guru-cyan { background-color: #00f3ff; }
+        .bg-\[\#05080f\] { background-color: #05080f; }
+
+        .bg-\[\#090d16\]\/90 { background-color: rgba(9, 13, 22, 0.9); }
+        .bg-\[\#0f172a\]\/95 { background-color: rgba(15, 23, 42, 0.95); }
+        .bg-\[\#00f3ff\]\/0 { background-color: rgba(0, 243, 255, 0); }
+        .bg-\[\#00f3ff\]\/10 { background-color: rgba(0, 243, 255, 0.1); }
+        .bg-\[\#39ff14\]\/80 { background-color: rgba(57, 255, 20, 0.8); }
+
+        .bg-guru-cyan\/5 { background-color: rgba(0, 243, 255, 0.05); }
+        .bg-guru-cyan\/10 { background-color: rgba(0, 243, 255, 0.1); }
+        .bg-guru-cyan\/20 { background-color: rgba(0, 243, 255, 0.2); }
+        .bg-guru-electric\/5 { background-color: rgba(67, 154, 231, 0.05); }
+        .bg-guru-electric\/10 { background-color: rgba(67, 154, 231, 0.1); }
+        .bg-guru-green\/10 { background-color: rgba(57, 255, 20, 0.1); }
+
+        .bg-slate-800\/50 { background-color: rgba(30, 41, 59, 0.5); }
+        .bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
+        .bg-slate-900\/40 { background-color: rgba(15, 23, 42, 0.4); }
+        .bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }
+        .bg-slate-950\/50 { background-color: rgba(2, 6, 23, 0.5); }
+        .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.8); }
+
+        .bg-purple-500\/10 { background-color: rgba(168, 85, 247, 0.1); }
+        .bg-red-500\/80 { background-color: rgba(239, 68, 68, 0.8); }
+        .bg-yellow-500\/80 { background-color: rgba(234, 179, 8, 0.8); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+        .bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
+        .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+
+        .from-transparent { --tw-gradient-from: transparent; --tw-gradient-to: rgba(0, 0, 0, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-white { --tw-gradient-from: #ffffff; --tw-gradient-to: rgba(255, 255, 255, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-guru-cyan { --tw-gradient-from: #00f3ff; --tw-gradient-to: rgba(0, 243, 255, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-guru-navy\/30 { --tw-gradient-from: rgba(0, 53, 90, 0.3); --tw-gradient-to: rgba(0, 53, 90, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-slate-900\/80 { --tw-gradient-from: rgba(15, 23, 42, 0.8); --tw-gradient-to: rgba(15, 23, 42, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-purple-950\/20 { --tw-gradient-from: rgba(59, 7, 100, 0.2); --tw-gradient-to: rgba(59, 7, 100, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-\[\#00f3ff\] { --tw-gradient-from: #00f3ff; --tw-gradient-to: rgba(0, 243, 255, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-\[\#0b1424\] { --tw-gradient-from: #0b1424; --tw-gradient-to: rgba(11, 20, 36, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .from-\[\#002440\] { --tw-gradient-from: #002440; --tw-gradient-to: rgba(0, 36, 64, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+        .via-white { --tw-gradient-to: rgba(255, 255, 255, 0); --tw-gradient-stops: var(--tw-gradient-from), #ffffff, var(--tw-gradient-to); }
+        .via-guru-cyan { --tw-gradient-to: rgba(0, 243, 255, 0); --tw-gradient-stops: var(--tw-gradient-from), #00f3ff, var(--tw-gradient-to); }
+        .via-guru-cyan\/30 { --tw-gradient-to: rgba(0, 243, 255, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(0, 243, 255, 0.3), var(--tw-gradient-to); }
+
+        .to-transparent { --tw-gradient-to: transparent; }
+        .to-slate-900 { --tw-gradient-to: #0f172a; }
+        .to-guru-cyan { --tw-gradient-to: #00f3ff; }
+        .to-guru-electric { --tw-gradient-to: #439ae7; }
+        .to-\[\#439ae7\] { --tw-gradient-to: #439ae7; }
+        .to-\[\#090d16\] { --tw-gradient-to: #090d16; }
+
+        /* 10. BORDES Y RADIOS */
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-\[2\.5rem\] { border-radius: 2.5rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        .border { border-width: 1px; }
+        .border-\[3px\] { border-width: 3px; }
+        .border-b { border-bottom-width: 1px; }
+        .border-t { border-top-width: 1px; }
+        .border-l { border-left-width: 1px; }
+
+        .border-transparent { border-color: transparent; }
+        .border-\[\#090d16\] { border-color: #090d16; }
+        .border-white\/5 { border-color: rgba(255, 255, 255, 0.05); }
+        .border-slate-700 { border-color: #334155; }
+        .border-slate-700\/60 { border-color: rgba(51, 65, 85, 0.6); }
+        .border-slate-800 { border-color: #1e293b; }
+        .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+
+        .border-guru-cyan\/20 { border-color: rgba(0, 243, 255, 0.2); }
+        .border-guru-cyan\/30 { border-color: rgba(0, 243, 255, 0.3); }
+        .border-guru-cyan\/40 { border-color: rgba(0, 243, 255, 0.4); }
+        .border-guru-cyan\/50 { border-color: rgba(0, 243, 255, 0.5); }
+        .border-guru-electric\/20 { border-color: rgba(67, 154, 231, 0.2); }
+        .border-guru-green\/20 { border-color: rgba(57, 255, 20, 0.2); }
+
+        .border-purple-500\/20 { border-color: rgba(168, 85, 247, 0.2); }
+        .border-purple-500\/40 { border-color: rgba(168, 85, 247, 0.4); }
+
+        .border-\[\#00f3ff\]\/10 { border-color: rgba(0, 243, 255, 0.1); }
+        .border-\[\#00f3ff\]\/20 { border-color: rgba(0, 243, 255, 0.2); }
+        .border-\[\#00f3ff\]\/30 { border-color: rgba(0, 243, 255, 0.3); }
+        .border-\[\#439ae7\]\/30 { border-color: rgba(67, 154, 231, 0.3); }
+
+        /* 11. SOMBRAS, FILTROS Y OPACIDAD */
+        .opacity-20 { opacity: 0.2; }
+        .opacity-30 { opacity: 0.3; }
+
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+        .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05); }
+        .shadow-neon-cyan { box-shadow: 0 0 20px rgba(0, 243, 255, 0.35); }
+        .shadow-neon-green { box-shadow: 0 0 20px rgba(57, 255, 20, 0.35); }
+        .shadow-glass { box-shadow: 0 8px 32px 0 rgba(9, 13, 22, 0.6); }
+
+        .shadow-\[0_4px_30px_rgba\(0\,0\,0\,0\.3\)\] { box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3); }
+        .shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.2\)\] { box-shadow: 0 0 15px rgba(0, 243, 255, 0.2); }
+        .shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.15\)\] { box-shadow: 0 0 15px rgba(0, 243, 255, 0.15); }
+        .shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.3\)\] { box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); }
+        .shadow-\[0_0_20px_rgba\(0\,243\,255\,0\.3\)\] { box-shadow: 0 0 20px rgba(0, 243, 255, 0.3); }
+        .shadow-\[0_0_20px_rgba\(0\,243\,255\,0\.15\)\] { box-shadow: 0 0 20px rgba(0, 243, 255, 0.15); }
+        .shadow-\[0_0_25px_rgba\(0\,243\,255\,0\.15\)\] { box-shadow: 0 0 25px rgba(0, 243, 255, 0.15); }
+        .shadow-\[0_0_30px_rgba\(0\,243\,255\,0\.1\)\] { box-shadow: 0 0 30px rgba(0, 243, 255, 0.1); }
+        .shadow-\[0_0_40px_rgba\(0\,243\,255\,0\.15\)\] { box-shadow: 0 0 40px rgba(0, 243, 255, 0.15); }
+        .shadow-\[0_0_50px_rgba\(0\,0\,0\,0\.5\)\] { box-shadow: 0 0 50px rgba(0, 0, 0, 0.5); }
+        .shadow-\[0_0_15px_rgba\(168\,85\,247\,0\.2\)\] { box-shadow: 0 0 15px rgba(168, 85, 247, 0.2); }
+        .shadow-\[0_15px_35px_rgba\(0\,0\,0\,0\.7\)\] { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7); }
+
+        .blur-\[80px\] { filter: blur(80px); }
+        .blur-\[100px\] { filter: blur(100px); }
+        .blur-\[150px\] { filter: blur(150px); }
+
+        .drop-shadow-lg { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1)); }
+        .drop-shadow-2xl { filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.15)); }
+        .drop-shadow-\[0_0_10px_rgba\(0\,243\,255\,0\.3\)\] { filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.3)); }
+        .drop-shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.3\)\] { filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.3)); }
+
+        .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .backdrop-blur-xl { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+
+        /* 12. TRANSFORMACIONES, ANIMACIONES Y COMPORTAMIENTO */
+        .transform {
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+        }
+        .-translate-x-1\/2 {
+            --tw-translate-x: -50%;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+        }
+
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        .duration-300 { transition-duration: 300ms; }
+
+        @keyframes ping {
+            75%, 100% { transform: scale(2); opacity: 0; }
+        }
+        @keyframes pulse {
+            50% { opacity: 0.5; }
+        }
+        .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+        .object-contain { object-fit: contain; }
+        .object-cover { object-fit: cover; }
+        .overflow-hidden { overflow: hidden; }
+        .pointer-events-none { pointer-events: none; }
+        .pointer-events-auto { pointer-events: auto; }
+
+        /* 13. INTERACCIONES: HOVER, ACTIVE, GROUP Y NAMED GROUP (group/card) */
+        .hover\:scale-105:hover {
+            --tw-scale-x: 1.05;
+            --tw-scale-y: 1.05;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+        }
+        .active\:scale-95:active {
+            --tw-scale-x: 0.95;
+            --tw-scale-y: 0.95;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+        }
+
+        .hover\:text-white:hover { color: #ffffff; }
+        .hover\:text-slate-900:hover { color: #0f172a; }
+        .hover\:text-guru-cyan:hover { color: #00f3ff; }
+        .hover\:text-guru-green:hover { color: #39ff14; }
+        .hover\:text-\[\#00f3ff\]:hover { color: #00f3ff; }
+        .active\:text-\[\#00f3ff\]:active { color: #00f3ff; }
+
+        .hover\:bg-white:hover { background-color: #ffffff; }
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-purple-500:hover { background-color: #a855f7; }
+        .hover\:bg-guru-cyan:hover { background-color: #00f3ff; }
+        .hover\:bg-guru-electric:hover { background-color: #439ae7; }
+
+        .hover\:from-white:hover { --tw-gradient-from: #ffffff; --tw-gradient-to: rgba(255, 255, 255, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+        .hover\:to-white:hover { --tw-gradient-to: #ffffff; }
+
+        .hover\:border-white\/20:hover { border-color: rgba(255, 255, 255, 0.2); }
+        .hover\:border-guru-cyan:hover { border-color: #00f3ff; }
+        .hover\:border-guru-cyan\/50:hover { border-color: rgba(0, 243, 255, 0.5); }
+        .hover\:border-guru-green:hover { border-color: #39ff14; }
+        .hover\:border-guru-green\/30:hover { border-color: rgba(57, 255, 20, 0.3); }
+        .hover\:border-purple-500:hover { border-color: #a855f7; }
+        .hover\:border-purple-400\/40:hover { border-color: rgba(192, 132, 252, 0.4); }
+        .hover\:border-\[\#00f3ff\]\/40:hover { border-color: rgba(0, 243, 255, 0.4); }
+
+        .hover\:shadow-neon-cyan:hover { box-shadow: 0 0 20px rgba(0, 243, 255, 0.35); }
+        .hover\:shadow-\[0_0_35px_rgba\(255\,255\,255\,0\.8\)\]:hover { box-shadow: 0 0 35px rgba(255, 255, 255, 0.8); }
+
+        /* Group Hover Estándar */
+        .group:hover .group-hover\:scale-110 {
+            --tw-scale-x: 1.1;
+            --tw-scale-y: 1.1;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+        }
+        .group:hover .group-hover\:translate-x-1 {
+            --tw-translate-x: 0.25rem;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+        }
+        .group:hover .group-hover\:translate-x-1\.5 {
+            --tw-translate-x: 0.375rem;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+        }
+        .group:hover .group-hover\:text-white { color: #ffffff; }
+        .group:hover .group-hover\:text-slate-900 { color: #0f172a; }
+        .group:hover .group-hover\:text-guru-green { color: #39ff14; }
+        .group:hover .group-hover\:text-\[\#00f3ff\] { color: #00f3ff; }
+
+        .group:hover .group-hover\:bg-slate-900 { background-color: #0f172a; }
+        .group:hover .group-hover\:bg-purple-500 { background-color: #a855f7; }
+        .group:hover .group-hover\:bg-guru-cyan { background-color: #00f3ff; }
+        .group:hover .group-hover\:bg-guru-cyan\/10 { background-color: rgba(0, 243, 255, 0.1); }
+        .group:hover .group-hover\:bg-guru-electric { background-color: #439ae7; }
+        .group:hover .group-hover\:bg-\[\#00f3ff\]\/10 { background-color: rgba(0, 243, 255, 0.1); }
+        .group:hover .group-hover\:bg-\[\#39ff14\] { background-color: #39ff14; }
+
+        .group:hover .group-hover\:border-guru-cyan\/30 { border-color: rgba(0, 243, 255, 0.3); }
+        .group:hover .group-hover\:border-\[\#00f3ff\]\/40 { border-color: rgba(0, 243, 255, 0.4); }
+
+        .group:hover .group-hover\:shadow-\[0_0_15px_rgba\(0\,243\,255\,0\.4\)\] { box-shadow: 0 0 15px rgba(0, 243, 255, 0.4); }
+        .group:hover .group-hover\:shadow-\[0_0_15px_rgba\(67\,154\,231\,0\.4\)\] { box-shadow: 0 0 15px rgba(67, 154, 231, 0.4); }
+        .group:hover .group-hover\:shadow-\[0_0_15px_rgba\(57\,255\,20\,0\.4\)\] { box-shadow: 0 0 15px rgba(57, 255, 20, 0.4); }
+        .group:hover .group-hover\:shadow-\[0_0_20px_rgba\(168\,85\,247\,0\.6\)\] { box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); }
+
+        /* Named Group Hover (group/card en Consola SaaS) */
+        .group\/card:hover .group-hover\/card\:bg-\[\#00f3ff\] { background-color: #00f3ff; }
+        .group\/card:hover .group-hover\/card\:text-slate-950 { color: #020617; }
+        .group\/card:hover .group-hover\/card\:bg-purple-500 { background-color: #a855f7; }
+        .group\/card:hover .group-hover\/card\:text-white { color: #ffffff; }
+
+        /* 14. MEDIA QUERIES RESPONSIVAS (SM: 640px, MD: 768px, LG: 1024px) */
+        @media (min-width: 640px) {
+            .sm\:inline { display: inline; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:gap-4 { gap: 1rem; }
+
+            .sm\:w-72 { width: 18rem; }
+            .sm\:w-80 { width: 20rem; }
+            .sm\:w-auto { width: auto; }
+            .sm\:w-\[272px\] { width: 272px; }
+
+            .sm\:h-8 { height: 2rem; }
+            .sm\:h-14 { height: 3.5rem; }
+            .sm\:h-72 { height: 18rem; }
+            .sm\:h-80 { height: 20rem; }
+            .sm\:h-\[272px\] { height: 272px; }
+
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-12 { padding: 3rem; }
+            .sm\:p-16 { padding: 4rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+            .sm\:text-left { text-align: left; }
+            .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+            .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:block { display: block; }
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+            .md\:w-80 { width: 20rem; }
+            .md\:w-96 { width: 24rem; }
+            .md\:w-\[304px\] { width: 304px; }
+
+            .md\:h-80 { height: 20rem; }
+            .md\:h-96 { height: 24rem; }
+            .md\:h-\[304px\] { height: 304px; }
+
+            .md\:-translate-y-4 {
+                --tw-translate-y: -1rem;
+                transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:flex { display: flex; }
+            .lg\:hidden { display: none; }
+            .lg\:flex-row { flex-direction: row; }
+            .lg\:items-start { align-items: flex-start; }
+            .lg\:justify-end { justify-content: flex-end; }
+
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .lg\:col-span-6 { grid-column: span 6 / span 6; }
+
+            .lg\:gap-8 { gap: 2rem; }
+            .lg\:gap-16 { gap: 4rem; }
+
+            .lg\:p-16 { padding: 4rem; }
+            .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+            .lg\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+
+            .lg\:text-left { text-align: left; }
+            .lg\:text-5xl { font-size: 3rem; line-height: 1; }
+            .lg\:text-6xl { font-size: 3.75rem; line-height: 1; }
+        }
     </style>
 </head>
 <body class="font-poppins antialiased min-h-screen flex flex-col justify-between relative selection:bg-guru-cyan selection:text-guru-navy">
 
-
-
-
-    <!-- FONDO VIVO: Partículas Neuronal (GURU OS) -->
+    <!-- FONDO VIVO: Partículas Neuronales (GURU OS) -->
     <div id="particles-js"></div>
     <div class="fixed top-[-10%] left-[-10%] w-[600px] h-[600px] bg-guru-cyan/5 rounded-full blur-[150px] pointer-events-none z-0"></div>
     <div class="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-guru-electric/5 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-
-
-
-    <!-- NOTIFICACIÓNS TOAST -->
+    <!-- NOTIFICACIONES TOAST -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
+    <!-- 1. CABECERA / NAVEGACIÓN FIJA (STICKY) -->
+    <header class="sticky top-0 bg-[#090d16]/90 backdrop-blur-xl border-b border-[#00f3ff]/10 z-50 py-3 w-full transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Coexistencia Armónica de Logotipos Locales -->
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <img src="/img/firma-andrea.png" alt="Firma Andrea Castro" class="h-10 sm:h-14 w-auto object-contain hover:scale-105 transition-transform duration-300">
+                <div class="border-l border-slate-700/60 h-6 sm:h-8"></div>
+                <img src="/img/logo-guru.png" alt="Logo GURU SST" class="h-10 sm:h-14 w-auto object-contain hover:scale-105 transition-transform duration-300">
+            </div>
 
+            <!-- Menú de Navegación Rápida Híbrido (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                <!-- 1. Botón Inicio (Casita) -->
+                <a href="#inicio" class="relative px-3 py-2 text-[#00f3ff] transition-all duration-300 group flex items-center justify-center rounded-lg bg-[#00f3ff]/10 border border-[#00f3ff]/30 shadow-[0_0_15px_rgba(0,243,255,0.2)]" title="Inicio">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </a>
 
+                <!-- 2. Ecosistema Inteligente -->
+                <a href="#academia-highlight" class="relative px-3 py-2 text-[10px] sm:text-xs font-black text-slate-300 uppercase tracking-widest transition-all duration-300 hover:text-[#00f3ff] group flex items-center">
+                    <i class="fa-solid fa-rocket relative z-10 text-[12px] group-hover:text-[#00f3ff] transition-colors"></i>
+                    <span class="relative z-10 ml-1.5">Ecosistema Inteligente</span>
+                    <div class="absolute inset-0 rounded-lg bg-[#00f3ff]/0 group-hover:bg-[#00f3ff]/10 border border-transparent group-hover:border-[#00f3ff]/40 group-hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all duration-300"></div>
+                </a>
 
-    <!-- 1. CABECEIRA / NAVEGACIÓN FIXA (STICKY) -->
-<header class="sticky top-0 bg-[#090d16]/90 backdrop-blur-xl border-b border-[#00f3ff]/10 z-50 py-3 w-full transition-all duration-300 shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        <!-- Coexistencia Armónica de Logotipos Locales -->
-        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-            <img src="/img/firma-andrea.png" alt="Firma Andrea Castro" class="h-10 sm:h-14 w-auto object-contain hover:scale-105 transition-transform duration-300">
-            <div class="border-l border-slate-700/60 h-6 sm:h-8"></div>
-            <img src="/img/logo-guru.png" alt="Logo GURU SST" class="h-10 sm:h-14 w-auto object-contain hover:scale-105 transition-transform duration-300">
+                <!-- 3. Consultorías -->
+                <a href="#servicios" class="relative px-3 py-2 text-[10px] sm:text-xs font-black text-slate-300 uppercase tracking-widest transition-all duration-300 hover:text-[#00f3ff] group flex items-center">
+                    <i class="fa-solid fa-briefcase relative z-10 text-[12px] group-hover:text-[#00f3ff] transition-colors"></i>
+                    <span class="relative z-10 ml-1.5">Consultorías</span>
+                    <div class="absolute inset-0 rounded-lg bg-[#00f3ff]/0 group-hover:bg-[#00f3ff]/10 border border-transparent group-hover:border-[#00f3ff]/40 group-hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all duration-300"></div>
+                </a>
+
+                <!-- 4. Mentorías -->
+                <a href="#mentorias" class="relative px-3 py-2 text-[10px] sm:text-xs font-black text-slate-300 uppercase tracking-widest transition-all duration-300 hover:text-[#00f3ff] group flex items-center">
+                    <i class="fa-solid fa-users relative z-10 text-[12px] group-hover:text-[#00f3ff] transition-colors"></i>
+                    <span class="relative z-10 ml-1.5">Mentorías</span>
+                    <div class="absolute inset-0 rounded-lg bg-[#00f3ff]/0 group-hover:bg-[#00f3ff]/10 border border-transparent group-hover:border-[#00f3ff]/40 group-hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all duration-300"></div>
+                </a>
+            </nav>
+
+            <!-- Acceso Directo Aula Virtual Modernizado -->
+            <a href="https://vip.andreacastrosst.com/" class="px-5 py-2.5 bg-guru-cyan/10 hover:bg-guru-cyan border border-guru-cyan/40 hover:border-guru-cyan text-guru-cyan hover:text-slate-900 font-montserrat font-bold text-[10px] sm:text-xs rounded-xl transition-all shadow-md hover:shadow-neon-cyan flex items-center gap-2 uppercase tracking-wider group">
+                <i class="fa-solid fa-crown group-hover:scale-110 transition-transform"></i> <span>GURU SST VIP</span>
+            </a>
         </div>
+    </header>
 
-        <!-- Menú de Navegación Rápida Híbrido (Desktop) -->
-        <nav class="hidden lg:flex items-center gap-4 text-xs font-semibold uppercase tracking-widest text-slate-400">
-            <!-- 1. Botón Inicio (Casita) -->
-            <a href="#inicio" class="relative px-3 py-2 text-[#00f3ff] transition-all duration-300 group flex items-center justify-center rounded-lg bg-[#00f3ff]/10 border border-[#00f3ff]/30 shadow-[0_0_15px_rgba(0,243,255,0.2)]" title="Inicio">
-                <i class="fa-solid fa-house text-sm"></i>
-            </a>
-
-            <!-- 2. Ecosistema Inteligente -->
-            <a href="#academia-highlight" class="relative px-3 py-2 text-[10px] sm:text-xs font-black text-slate-300 uppercase tracking-widest transition-all duration-300 hover:text-[#00f3ff] group flex items-center">
-                <i class="fa-solid fa-rocket relative z-10 text-[12px] group-hover:text-[#00f3ff] transition-colors"></i>
-                <span class="relative z-10 ml-1.5">Ecosistema Inteligente</span>
-                <div class="absolute inset-0 rounded-lg bg-[#00f3ff]/0 group-hover:bg-[#00f3ff]/10 border border-transparent group-hover:border-[#00f3ff]/40 group-hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all duration-300"></div>
-            </a>
-
-            <!-- 3. Consultorías -->
-            <a href="#servicios" class="relative px-3 py-2 text-[10px] sm:text-xs font-black text-slate-300 uppercase tracking-widest transition-all duration-300 hover:text-[#00f3ff] group flex items-center">
-                <i class="fa-solid fa-briefcase relative z-10 text-[12px] group-hover:text-[#00f3ff] transition-colors"></i>
-                <span class="relative z-10 ml-1.5">Consultorías</span>
-                <div class="absolute inset-0 rounded-lg bg-[#00f3ff]/0 group-hover:bg-[#00f3ff]/10 border border-transparent group-hover:border-[#00f3ff]/40 group-hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all duration-300"></div>
-            </a>
-
-            <!-- 4. Mentorías -->
-            <a href="#mentorias" class="relative px-3 py-2 text-[10px] sm:text-xs font-black text-slate-300 uppercase tracking-widest transition-all duration-300 hover:text-[#00f3ff] group flex items-center">
-                <i class="fa-solid fa-users relative z-10 text-[12px] group-hover:text-[#00f3ff] transition-colors"></i>
-                <span class="relative z-10 ml-1.5">Mentorías</span>
-                <div class="absolute inset-0 rounded-lg bg-[#00f3ff]/0 group-hover:bg-[#00f3ff]/10 border border-transparent group-hover:border-[#00f3ff]/40 group-hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all duration-300"></div>
-            </a>
-        </nav>
-
-        <!-- Acceso Directo Aula Virtual Modernizado -->
-        <a href="https://vip.andreacastrosst.com/" class="px-5 py-2.5 bg-guru-cyan/10 hover:bg-guru-cyan border border-guru-cyan/40 hover:border-guru-cyan text-guru-cyan hover:text-slate-900 font-montserrat font-bold text-[10px] sm:text-xs rounded-xl transition-all shadow-md hover:shadow-neon-cyan flex items-center gap-2 uppercase tracking-wider group">
-            <i class="fa-solid fa-crown group-hover:scale-110 transition-transform"></i> <span>GURU SST VIP</span>
-        </a>
-    </div>
-</header>
-
-
-
-
-    <!-- 2. SECCIÓN HERO: PORTADA ENFOCADA NA ACADEMIA -->
+    <!-- 2. SECCIÓN HERO: PORTADA ENFOCADA EN LA ACADEMIA -->
     <section id="inicio" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
-       
-        <!-- COLUMNA ESQUERDA: MENSAXE ESTRATÉXICA -->
+
+        <!-- COLUMNA IZQUIERDA: MENSAJE ESTRATÉGICO -->
         <div class="flex-1 text-center lg:text-left flex flex-col items-center lg:items-start">
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-guru-cyan/10 border border-guru-cyan/30 text-guru-cyan font-semibold text-xs mb-6 shadow-[0_0_15px_rgba(0,243,255,0.15)] backdrop-blur-sm">
                 <span class="w-2 h-2 rounded-full bg-guru-cyan animate-ping absolute"></span>
                 <span class="w-2 h-2 rounded-full bg-guru-cyan relative"></span>
                 Auditora Experta y Cumplimiento SST-PESV-SIG
             </div>
-           
+
             <h1 class="font-montserrat font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-6 leading-tight tracking-tight uppercase drop-shadow-2xl">
                 Andrea Castro<br/>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-guru-cyan via-white to-guru-electric text-gradient-animate">
-                    Especialista en Implementación y Auditoría: SST, PESV & SIG
+                    Especialista en Implementación y Auditoría: SST, PESV &amp; SIG
                 </span>
             </h1>
-           
-            <!-- Redución de texto a base para maior elegancia, sen sacrificar lexibilidade -->
-           <p class="font-poppins text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed mb-10 font-light">
-    Ayudamos a tu empresa a unificar el <strong class="text-white font-medium">SG-SST</strong>, el <strong class="text-white font-medium">PESV</strong> y tus <strong class="text-white font-medium">Sistemas Integrados (SIG)</strong> en un solo motor ágil, articulado y 100% auditable. Diseñamos estructuras sencillas que protegen a tus colaboradores y blindan jurídicamente a la gerencia, sin asfixiar la operación diaria de tu negocio.
-</p>
 
+            <p class="font-poppins text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed mb-10 font-light">
+                Ayudamos a tu empresa a unificar el <strong class="text-white font-medium">SG-SST</strong>, el <strong class="text-white font-medium">PESV</strong> y tus <strong class="text-white font-medium">Sistemas Integrados (SIG)</strong> en un solo motor ágil, articulado y 100% auditable. Diseñamos estructuras sencillas que protegen a tus colaboradores y blindan jurídicamente a la gerencia, sin asfixiar la operación diaria de tu negocio.
+            </p>
 
-
-
-          <!-- Chamadas á Acción: Finas e estruturadas (Solo cambia el botón de Explorar) -->
+            <!-- Llamadas a la Acción -->
             <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                
-                <!-- Botón Explorar: Ahora con Hover Blanco y Efecto de Clic Físico -->
                 <a href="#academia-highlight"
                    class="px-8 py-4 bg-guru-cyan hover:bg-white text-slate-950 font-montserrat font-black text-[11px] sm:text-xs uppercase tracking-widest rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(0,243,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.8)] hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2"
                    onclick="playSound('pop')">
                     <i class="fa-solid fa-graduation-cap text-lg"></i> Explorar Ecosistema Inteligente GURU SST VIP
                 </a>
 
-                <!-- Botón Agendar: Se mantiene 100% original, tal como lo tenías en tu código -->
                 <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20vengo%20de%20tu%20p%C3%A1gina%20web%20y%20me%20interesa%20agendar%20el%20Diagn%C3%B3stico%20Gratuito%20de%2015%20minutos%20para%20mi%20empresa.%20%C2%BFQu%C3%A9%20horarios%20tienes%20disponibles%3F"
                    target="_blank"
                    class="px-8 py-4 bg-slate-900/50 backdrop-blur-md hover:bg-slate-800 border border-slate-700 hover:border-guru-cyan text-slate-300 hover:text-white font-montserrat font-bold text-xs uppercase tracking-widest rounded-xl transition-all text-center flex items-center justify-center gap-2 group"
                    onclick="playSound('pop')">
                     Agendar Diagnóstico para mi Empresa <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1.5 transition-transform"></i>
                 </a>
-
             </div>
         </div>
 
+        <!-- COLUMNA DERECHA: FOTO DE ANDREA CON ESTRATEGIA CYBER-GLOW -->
+        <div class="flex-1 flex justify-center lg:justify-end w-full relative">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 animate-float flex items-center justify-center">
+                <!-- Aura de Luz Neón Ambiental -->
+                <div class="absolute inset-0 bg-guru-cyan/20 rounded-full blur-[80px] animate-pulse pointer-events-none z-0"></div>
 
-
-
-       <!-- COLUMNA DERECHA: FOTO DE ANDREA CON ESTRATEGIA CYBER-GLOW -->
-<div class="flex-1 flex justify-center lg:justify-end w-full relative">
-    <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 animate-float flex items-center justify-center">
-        <!-- Aura de Luz Neón Ambiental -->
-        <div class="absolute inset-0 bg-guru-cyan/20 rounded-full blur-[80px] animate-pulse pointer-events-none z-0"></div>
-
-        <!-- Contenedor del Retrato con Aro de Luz de la IA -->
-        <div class="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full flex items-center justify-center avatar-glow shadow-[0_0_50px_rgba(0,0,0,0.5)]">
-            <!-- Foto real de Andrea en local Contabo VPS -->
-            <img src="/img/andrea-perfil.png" 
-                 alt="Andrea Castro" 
-                 class="w-[208px] h-[208px] sm:w-[272px] sm:h-[272px] md:w-[304px] md:h-[304px] rounded-full object-cover relative z-10 border-[3px] border-[#090d16] bg-slate-900 shadow-inner hover:scale-105 transition-transform duration-300">
+                <!-- Contenedor del Retrato con Aro de Luz de la IA -->
+                <div class="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full flex items-center justify-center avatar-glow shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                    <img src="/img/andrea-perfil.png"
+                         alt="Andrea Castro"
+                         class="w-[208px] h-[208px] sm:w-[272px] sm:h-[272px] md:w-[304px] md:h-[304px] rounded-full object-cover relative z-10 border-[3px] border-[#090d16] bg-slate-900 shadow-inner hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-</section>
+    </section>
 
-
-
-
-    <!-- 2.5 SECCIÓN DESTACADA DA ACADEMIA GURU SST 2.0 (Foco Principal - Look SaaS) -->
+    <!-- 2.5 SECCIÓN DESTACADA DE LA ACADEMIA GURU SST 2.0 (Foco Principal - Look SaaS) -->
     <section id="academia-highlight" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full scroll-mt-24">
         <div class="glass-panel bg-gradient-to-br from-[#0b1424] to-[#090d16] rounded-3xl p-8 sm:p-12 relative overflow-hidden">
             <!-- Glow effect de fondo -->
             <div class="absolute -right-32 -top-32 w-96 h-96 bg-guru-cyan/10 rounded-full blur-[100px] pointer-events-none"></div>
-           
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-               
+
                 <!-- Información del Ecosistema -->
                 <div class="lg:col-span-6 space-y-6">
                     <span class="px-3.5 py-1.5 bg-guru-cyan/10 border border-guru-cyan/30 text-guru-cyan text-[10px] font-bold rounded-full uppercase tracking-widest inline-flex items-center gap-2 shadow-[0_0_15px_rgba(0,243,255,0.15)]">
                         <i class="fa-solid fa-microchip animate-pulse"></i> Ecosistema Inteligente GURU SST VIP
                     </span>
-                    
-                   <h2 class="font-montserrat font-black text-3xl sm:text-4xl text-white uppercase leading-tight drop-shadow-lg">
-    La plataforma práctica en SST: <br class="hidden sm:inline" />
-    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] via-white to-[#439ae7] text-gradient-animate drop-shadow-[0_0_15px_rgba(0,243,255,0.3)]">
-        Herramientas IA, Plantillas & Cursos
-    </span> <br class="hidden sm:inline" />
-    todo en un solo lugar
-</h2>
-                    
+
+                    <h2 class="font-montserrat font-black text-3xl sm:text-4xl text-white uppercase leading-tight drop-shadow-lg">
+                        La plataforma práctica en SST: <br class="hidden sm:inline" />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] via-white to-[#439ae7] text-gradient-animate drop-shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+                            Herramientas IA, Plantillas &amp; Cursos
+                        </span> <br class="hidden sm:inline" />
+                        todo en un solo lugar
+                    </h2>
+
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light text-justify">
                         Diseñado exclusivamente para <strong class="text-white font-semibold">Responsables SST, Asesores, Especialistas, Técnicos, Tecnólogos y Estudiantes</strong> que quieren optimizar el tiempo de gestión diaria, automatizar su documentación y blindar legalmente sus empresas sin asfixiar la operación diaria.
                     </p>
 
-                    <!-- Los 3 Pilares del Ecosistema GURU (Lema de Marca) -->
+                    <!-- Los 3 Pilares del Ecosistema GURU -->
                     <div class="space-y-4 pt-2">
                         <!-- Pilar 1: ACCESIBILIDAD -->
                         <div class="flex items-start gap-3.5 group">
@@ -378,129 +955,118 @@
 
                     <!-- Doble Llamado a la Acción Estratégico (SaaS CTA) -->
                     <div class="flex flex-col sm:flex-row gap-3 pt-4 w-full">
-                       <!-- Botón 1: Explorar Ecosistema (Redirección a Ventas) - Con Hover Blanco Brillante & Clic Físico -->
-<a href="https://andreacastrosst.com/ecosistema/" 
-   class="flex-1 px-5 py-3.5 bg-guru-cyan hover:bg-white text-slate-950 font-montserrat font-black text-[10px] uppercase tracking-widest rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(0,243,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.8)] hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-1.5"
-   onclick="playSound('pop')">
-    <i class="fa-solid fa-rocket text-xs"></i> Ver Planes de Acceso
-</a>
-                        
-                        <!-- Botón 2: Probar Titán Bot Gratis (WhatsApp Lead Magnet - NÚMERO CORREGIDO) -->
-                            <a href="https://api.whatsapp.com/send?phone=573227519132&text=Hola%20Titan%20Bot%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20y%20tengo%20una%20consulta%20sobre%20la%20normatividad%20del%20SG-SST" 
-                               target="_blank"
-                               class="flex-1 px-5 py-3.5 bg-purple-500/10 hover:bg-purple-500 border border-purple-500/40 hover:border-purple-500 text-purple-400 hover:text-white font-montserrat font-bold text-[10px] uppercase tracking-widest rounded-xl transition-all text-center flex items-center justify-center gap-1.5 group"
-                               onclick="playSound('pop')">
-                                <i class="fa-solid fa-robot text-xs animate-pulse"></i> Probar TITÁN Bot Gratis
-                            </a>
-                        </div>
-                        
-                       <!-- Micro-leyenda de conversión de contactos (Look SaaS) -->
-<p class="text-[11px] text-slate-400 text-center sm:text-left font-mono tracking-wide">
-    <i class="fa-solid fa-circle-info text-purple-400 animate-pulse mr-1"></i> 
-    Tip: Guarda el número del bot como <span class="text-white font-bold">"TITÁN Bot SST"</span> en tus contactos para habilitar sus respuestas en WhatsApp.
-</p>
+                        <a href="https://andreacastrosst.com/ecosistema/"
+                           class="flex-1 px-5 py-3.5 bg-guru-cyan hover:bg-white text-slate-950 font-montserrat font-black text-[10px] uppercase tracking-widest rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(0,243,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.8)] hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-1.5"
+                           onclick="playSound('pop')">
+                            <i class="fa-solid fa-rocket text-xs"></i> Ver Planes de Acceso
+                        </a>
+
+                        <a href="https://api.whatsapp.com/send?phone=573227519132&text=Hola%20Titan%20Bot%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20y%20tengo%20una%20consulta%20sobre%20la%20normatividad%20del%20SG-SST"
+                           target="_blank"
+                           class="flex-1 px-5 py-3.5 bg-purple-500/10 hover:bg-purple-500 border border-purple-500/40 hover:border-purple-500 text-purple-400 hover:text-white font-montserrat font-bold text-[10px] uppercase tracking-widest rounded-xl transition-all text-center flex items-center justify-center gap-1.5 group"
+                           onclick="playSound('pop')">
+                            <i class="fa-solid fa-robot text-xs animate-pulse"></i> Probar TITÁN Bot Gratis
+                        </a>
                     </div>
 
-
-
-
-               <!-- COLUMNA DERECHA: SHOWROOM DEL ECOSISTEMA TECNOLÓGICO (MOCKUP SAAS CYBERPUNK) -->
-<div class="lg:col-span-6 w-full space-y-6">
-    <!-- Contenedor Consola de Software GURU SST -->
-    <div class="glass-panel bg-slate-950/80 rounded-3xl border border-[#00f3ff]/20 p-5 sm:p-6 shadow-[0_0_30px_rgba(0,243,255,0.1)] relative overflow-hidden group">
-        <!-- Efecto decorativo superior de consola -->
-        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
-            <div class="flex gap-1.5">
-                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
-                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
-                <div class="w-2.5 h-2.5 rounded-full bg-[#39ff14]/80"></div>
-            </div>
-            <span class="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                <i class="fa-solid fa-server animate-pulse text-[#00f3ff]"></i> GURU_SST_VIP
-            </span>
-        </div>
-
-        <!-- Grid de Herramientas del Ecosistema -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Herramienta 1: Motor 0312 -->
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
-                <div class="flex items-center gap-2 mb-2">
-                    <div class="w-7 h-7 rounded-lg bg-[#00f3ff]/10 flex items-center justify-center text-[#00f3ff] text-xs transition-all group-hover/card:bg-[#00f3ff] group-hover/card:text-slate-950">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">Motor 0312 IA</h4>
+                    <!-- Micro-leyenda de conversión de contactos -->
+                    <p class="text-[11px] text-slate-400 text-center sm:text-left font-mono tracking-wide">
+                        <i class="fa-solid fa-circle-info text-purple-400 animate-pulse mr-1"></i>
+                        Tip: Guarda el número del bot como <span class="text-white font-bold">"TITÁN Bot SST"</span> en tus contactos para habilitar sus respuestas en WhatsApp.
+                    </p>
                 </div>
-                <p class="text-[10px] text-slate-400 font-light leading-relaxed">Autoevaluación guiada interactiva. Genera plan de trabajo anual, plan de mejoramiento e informe Gerencial automatizado.</p>
-            </div>
 
-            <!-- Herramienta 2: Radar PESV -->
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
-                <div class="flex items-center gap-2 mb-2">
-                    <div class="w-7 h-7 rounded-lg bg-[#00f3ff]/10 flex items-center justify-center text-[#00f3ff] text-xs transition-all group-hover/card:bg-[#00f3ff] group-hover/card:text-slate-950">
-                        <i class="fa-solid fa-satellite-dish"></i>
-                    </div>
-                    <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">Radar PESV 40595</h4>
-                </div>
-                <p class="text-[10px] text-slate-400 font-light leading-relaxed">Construye tu matriz de seguridad vial. Ingresa los datos de tu empresa, asocia riesgos específicos por cargo y descarga tu base de datos formalizada en formato Excel/CSV (Resolución 40595).</p>
-            </div>
-
-            <!-- Herramienta 3: Titán Bot -->
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
-                <div class="flex items-center gap-2 mb-2">
-                    <div class="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 text-xs transition-all group-hover/card:bg-purple-500 group-hover/card:text-white">
-                        <i class="fa-solid fa-comment-sms"></i>
-                    </div>
-                    <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">TITÁN Bot SST</h4>
-                </div>
-                <p class="text-[10px] text-slate-400 font-light leading-relaxed">Tu asesor SST experto en tu bolsillo. Escríbele a TITÁN desde tu celular para resolver tus dudas y deja que te guíe paso a paso para estructurar tu Matriz de Requisitos Legales.</p>
-            </div>
-
-            <!-- Herramienta 4: Cursos, Diplomados & Recursos -->
-                    <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
-                        <div class="flex items-center gap-2 mb-2">
-                            <div class="w-7 h-7 rounded-lg bg-[#00f3ff]/10 flex items-center justify-center text-[#00f3ff] text-xs transition-all group-hover/card:bg-[#00f3ff] group-hover/card:text-slate-950">
-                                <i class="fa-solid fa-graduation-cap"></i>
+                <!-- COLUMNA DERECHA: SHOWROOM DEL ECOSISTEMA TECNOLÓGICO (MOCKUP SAAS CYBERPUNK) -->
+                <div class="lg:col-span-6 w-full space-y-6">
+                    <!-- Contenedor Consola de Software GURU SST -->
+                    <div class="glass-panel bg-slate-950/80 rounded-3xl border border-[#00f3ff]/20 p-5 sm:p-6 shadow-[0_0_30px_rgba(0,243,255,0.1)] relative overflow-hidden group">
+                        <!-- Efecto decorativo superior de consola -->
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                            <div class="flex gap-1.5">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-[#39ff14]/80"></div>
                             </div>
-                            <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">Cursos, Diplomados & Plantillas</h4>
+                            <span class="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                                <i class="fa-solid fa-server animate-pulse text-[#00f3ff]"></i> GURU_SST_VIP
+                            </span>
                         </div>
-                        <p class="text-[10px] text-slate-400 font-light leading-relaxed">
-                            Accede a diplomados y cursos en <strong class="text-white font-medium">SG-SST, PESV e ISO 45001</strong>, y descarga al instante cientos de plantillas, formatos y matrices editables en Word y Excel.
-                        </p>
+
+                        <!-- Grid de Herramientas del Ecosistema -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Herramienta 1: Motor 0312 -->
+                            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-7 h-7 rounded-lg bg-[#00f3ff]/10 flex items-center justify-center text-[#00f3ff] text-xs transition-all group-hover/card:bg-[#00f3ff] group-hover/card:text-slate-950">
+                                        <i class="fa-solid fa-robot"></i>
+                                    </div>
+                                    <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">Motor 0312 IA</h4>
+                                </div>
+                                <p class="text-[10px] text-slate-400 font-light leading-relaxed">Autoevaluación guiada interactiva. Genera plan de trabajo anual, plan de mejoramiento e informe Gerencial automatizado.</p>
+                            </div>
+
+                            <!-- Herramienta 2: Radar PESV -->
+                            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-7 h-7 rounded-lg bg-[#00f3ff]/10 flex items-center justify-center text-[#00f3ff] text-xs transition-all group-hover/card:bg-[#00f3ff] group-hover/card:text-slate-950">
+                                        <i class="fa-solid fa-satellite-dish"></i>
+                                    </div>
+                                    <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">Radar PESV 40595</h4>
+                                </div>
+                                <p class="text-[10px] text-slate-400 font-light leading-relaxed">Construye tu matriz de seguridad vial. Ingresa los datos de tu empresa, asocia riesgos específicos por cargo y descarga tu base de datos formalizada en formato Excel/CSV (Resolución 40595).</p>
+                            </div>
+
+                            <!-- Herramienta 3: Titán Bot -->
+                            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 text-xs transition-all group-hover/card:bg-purple-500 group-hover/card:text-white">
+                                        <i class="fa-solid fa-comment-sms"></i>
+                                    </div>
+                                    <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">TITÁN Bot SST</h4>
+                                </div>
+                                <p class="text-[10px] text-slate-400 font-light leading-relaxed">Tu asesor SST experto en tu bolsillo. Escríbele a TITÁN desde tu celular para resolver tus dudas y deja que te guíe paso a paso para estructurar tu Matriz de Requisitos Legales.</p>
+                            </div>
+
+                            <!-- Herramienta 4: Cursos, Diplomados & Recursos -->
+                            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 hover:border-[#00f3ff]/40 transition-all duration-300 group/card">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-7 h-7 rounded-lg bg-[#00f3ff]/10 flex items-center justify-center text-[#00f3ff] text-xs transition-all group-hover/card:bg-[#00f3ff] group-hover/card:text-slate-950">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <h4 class="font-montserrat font-extrabold text-[10px] text-white uppercase tracking-wider">Cursos, Diplomados &amp; Plantillas</h4>
+                                </div>
+                                <p class="text-[10px] text-slate-400 font-light leading-relaxed">
+                                    Accede a diplomados y cursos en <strong class="text-white font-medium">SG-SST, PESV e ISO 45001</strong>, y descarga al instante cientos de plantillas, formatos y matrices editables en Word y Excel.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Footer interno de la consola -->
+                        <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[9px] text-slate-500 font-bold tracking-widest uppercase">
+                            <span>Formato de Descargas: .docx / .xlsx</span>
+                            <span class="text-[#00f3ff] animate-pulse">Ecosistema IA Activo</span>
+                        </div>
                     </div>
 
-                </div> <!-- 👈 ¡ESTE ES EL DIV QUE FALTABA! Cierra el contenedor de las herramientas (space-y-4) -->
-
-                <!-- Footer interno de la consola (Feedback Visual SaaS) -->
-                <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[9px] text-slate-500 font-bold tracking-widest uppercase">
-                    <span>Formato de Descargas: .docx / .xlsx</span>
-                    <span class="text-[#00f3ff] animate-pulse">Ecosistema IA Activo</span>
+                    <!-- Bloque Destacado: Matriz Legal Automatizada con IA -->
+                    <div class="bg-gradient-to-r from-purple-950/20 to-[#090d16] p-4 rounded-2xl border border-purple-500/20 flex items-center gap-4 hover:border-purple-400/40 transition-all duration-300 group">
+                        <div class="w-10 h-10 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0 shadow-[0_0_15px_rgba(168,85,247,0.2)] group-hover:bg-purple-500 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(168,85,247,0.6)] transition-all duration-300">
+                            <i class="fa-solid fa-scale-balanced text-base animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-[11px] font-montserrat font-black text-white uppercase tracking-wider">¿Matriz Legal 100% Automatizada?</h4>
+                            <p class="text-[10px] text-slate-400 leading-relaxed font-light mt-0.5">
+                                ¡Sí, Titán! Nuestra inteligencia artificial analiza la actividad económica de tu empresa, asocia de inmediato tus tareas operativas de riesgo e inyecta solo las leyes vigentes aplicables en Colombia. Al terminar, recibes tu Matriz de Requisitos Legales personalizada y actualizada.
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
             </div>
-
-    <!-- Bloque Destacado: Matriz Legal Automatizada con IA -->
-    <div class="bg-gradient-to-r from-purple-950/20 to-[#090d16] p-4 rounded-2xl border border-purple-500/20 flex items-center gap-4 hover:border-purple-400/40 transition-all duration-300 group">
-        <!-- Ícono de Balanza de la Ley que se Ilumina en Morado al pasar el Mouse -->
-        <div class="w-10 h-10 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0 shadow-[0_0_15px_rgba(168,85,247,0.2)] group-hover:bg-purple-500 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(168,85,247,0.6)] transition-all duration-300">
-            <i class="fa-solid fa-scale-balanced text-base animate-pulse"></i>
         </div>
-        <div>
-            <h4 class="text-[11px] font-montserrat font-black text-white uppercase tracking-wider">¿Matriz Legal 100% Automatizada?</h4>
-            <p class="text-[10px] text-slate-400 leading-relaxed font-light mt-0.5">
-                ¡Sí, Titán! Nuestra inteligencia artificial analiza la actividad económica de tu empresa, asocia de inmediato tus tareas operativas de riesgo e inyecta solo las leyes vigentes aplicables en Colombia. Al terminar, recibes tu Matriz de Requisitos Legales personalizada y actualizada.
-            </p>
-        </div>
-    </div>
-</div>
-    </div>
-
-
-</div>
     </section>
 
-
-
-
-    <!-- 3. SECCIÓN: SERVIZOS CORPORATIVOS (PISO 1) -->
+    <!-- 3. SECCIÓN: SERVICIOS CORPORATIVOS (PISO 1) -->
     <section id="servicios" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full scroll-mt-24">
         <div class="text-center mb-16">
             <span class="text-guru-cyan font-bold text-[10px] sm:text-xs uppercase tracking-widest block mb-3"><i class="fa-solid fa-briefcase"></i> Soluciones Corporativas Inteligentes</span>
@@ -508,12 +1074,9 @@
             <div class="w-12 h-1 bg-guru-cyan mx-auto mt-5 rounded-full shadow-neon-cyan"></div>
         </div>
 
-
-
-
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-           
-            <!-- SERVIZO 1: SG-SST -->
+
+            <!-- SERVICIO 1: SG-SST -->
             <div class="service-card glass-panel rounded-3xl p-8 flex flex-col justify-between h-full group bg-gradient-to-b from-slate-900/80 to-transparent">
                 <div class="space-y-5 mb-8">
                     <div class="w-14 h-14 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-guru-cyan text-2xl group-hover:bg-guru-cyan/10 group-hover:border-guru-cyan/30 transition-colors">
@@ -529,10 +1092,7 @@
                 </a>
             </div>
 
-
-
-
-            <!-- SERVIZO 2: PESV -->
+            <!-- SERVICIO 2: PESV -->
             <div class="service-card glass-panel rounded-3xl p-8 flex flex-col justify-between h-full group bg-gradient-to-b from-slate-900/80 to-transparent">
                 <div class="space-y-5 mb-8">
                     <div class="w-14 h-14 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-guru-cyan text-2xl group-hover:bg-guru-cyan/10 group-hover:border-guru-cyan/30 transition-colors">
@@ -548,10 +1108,7 @@
                 </a>
             </div>
 
-
-
-
-            <!-- SERVIZO 3: SGI -->
+            <!-- SERVICIO 3: SGI -->
             <div class="service-card glass-panel rounded-3xl p-8 flex flex-col justify-between h-full group bg-gradient-to-b from-slate-900/80 to-transparent">
                 <div class="space-y-5 mb-8">
                     <div class="w-14 h-14 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-guru-cyan text-2xl group-hover:bg-guru-cyan/10 group-hover:border-guru-cyan/30 transition-colors">
@@ -567,16 +1124,10 @@
                 </a>
             </div>
 
-
-
-
         </div>
     </section>
 
-
-
-
-    <!-- 3.5 SECCIÓN DE MENTORÍAS DE ALTO RENDEMENTO (MEDIUM TICKET) -->
+    <!-- 3.5 SECCIÓN DE MENTORÍAS DE ALTO RENDIMIENTO (MEDIUM TICKET) -->
     <section id="mentorias" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full scroll-mt-24">
         <div class="text-center mb-16">
             <span class="text-guru-cyan font-bold text-[10px] sm:text-xs uppercase tracking-widest block mb-3"><i class="fa-solid fa-users"></i> Acompañamiento Estratégico Uno a Uno</span>
@@ -587,16 +1138,13 @@
             </p>
         </div>
 
-
-
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-             <!-- Plan 1: Diagnóstico Inicial (15 Minutos Gratis) -->
+            <!-- Plan 1: Diagnóstico Inicial (15 Minutos Gratis) -->
             <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-white/5 hover:border-white/20 transition-all duration-300">
                 <div>
                     <span class="text-slate-400 font-mono text-[10px] uppercase tracking-widest block mb-2">Mentoría Inicial</span>
                     <h3 class="font-montserrat font-extrabold text-lg sm:text-xl text-white uppercase tracking-wider">15 Minutos</h3>
-                    
+
                     <div class="my-4">
                         <span class="text-2xl sm:text-3xl font-black text-[#00f3ff] drop-shadow-[0_0_10px_rgba(0,243,255,0.3)]">Gratis</span>
                     </div>
@@ -617,16 +1165,13 @@
                     </ul>
                 </div>
 
-                <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20soy%20prevencionista%20y%20quiero%20agendar%20mi%20sesi%C3%B3n%20de%20diagn%C3%B3stico%20profesional%20de%2015%20minutos." 
+                <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20soy%20prevencionista%20y%20quiero%20agendar%20mi%20sesi%C3%B3n%20de%20diagn%C3%B3stico%20profesional%20de%2015%20minutos."
                    target="_blank"
                    class="w-full py-3.5 text-center bg-slate-800/50 hover:bg-slate-700 text-white hover:text-guru-cyan border border-slate-700 hover:border-guru-cyan/50 font-montserrat font-bold text-[10px] uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-1.5"
                    onclick="playSound('pop')">
                     Reservar Sesión <i class="fa-solid fa-chevron-right text-[8px] ml-1"></i>
                 </a>
             </div>
-
-
-
 
             <!-- Plan 2: Mentoría Especializada (Destacado - Medium Ticket) -->
             <div class="bg-gradient-to-b from-[#002440] to-slate-900 rounded-3xl p-6 sm:p-8 border border-guru-cyan/50 shadow-[0_0_25px_rgba(0,243,255,0.15)] flex flex-col justify-between relative transform md:-translate-y-4">
@@ -636,13 +1181,13 @@
                 <div class="mt-2">
                     <span class="text-guru-cyan font-bold text-[10px] uppercase tracking-widest block mb-2">Acompañamiento Táctico</span>
                     <h3 class="font-montserrat font-black text-xl text-white uppercase tracking-wider">4 Horas GURU</h3>
-                    
+
                     <div class="my-5">
                         <span class="text-xs text-slate-500 line-through font-medium block mb-1">$360.000 COP</span>
                         <span class="block text-4xl font-black text-white tracking-tighter">$300k <span class="text-sm text-guru-cyan font-bold tracking-normal">COP</span></span>
                     </div>
                     <p class="text-[10px] text-slate-400 italic mb-5">La hora individual equivale a $90.000 COP</p>
-                    
+
                     <ul class="space-y-4 text-xs text-slate-200 font-light">
                         <li class="flex items-start gap-3">
                             <i class="fa-solid fa-check text-guru-cyan mt-1 text-xs"></i>
@@ -658,31 +1203,27 @@
                         </li>
                     </ul>
                 </div>
-                
-                <!-- Enlace al WhatsApp Directo de Andrea (573157800532 - Mensaje Corregido Universal) -->
-                <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20quiero%20agendar%20mi%20mentor%C3%ADa%20personalizada%20de%204%20horas%20para%20coordinar%20los%20temas%20a%20trabajar%20contigo." 
-                   target="_blank" 
+
+                <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20quiero%20agendar%20mi%20mentor%C3%ADa%20personalizada%20de%204%20horas%20para%20coordinar%20los%20temas%20a%20trabajar%20contigo."
+                   target="_blank"
                    class="mt-8 py-3.5 text-center bg-guru-cyan hover:bg-guru-electric text-slate-950 font-montserrat font-black text-[10px] uppercase tracking-widest rounded-xl transition-all shadow-[0_0_15px_rgba(0,243,255,0.3)] group flex justify-center items-center gap-2"
                    onclick="playSound('pop')">
                     Reservar Mentoría <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
                 </a>
             </div>
 
-
-
-
             <!-- Plan 3: Mentoría Intensiva (8 Horas Élite) -->
             <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-white/5 hover:border-guru-green/30 transition-all duration-300 group">
                 <div>
                     <span class="text-slate-400 font-bold text-[10px] uppercase tracking-widest block mb-2 group-hover:text-guru-green transition-colors">Acompañamiento Avanzado</span>
                     <h3 class="font-montserrat font-black text-xl text-white uppercase tracking-wider">8 Horas Élite</h3>
-                    
+
                     <div class="my-5">
                         <span class="text-xs text-slate-500 line-through font-medium block mb-1">$720.000 COP</span>
                         <span class="block text-3xl font-black text-white tracking-tighter">$550k <span class="text-sm text-guru-green font-bold tracking-normal">COP</span></span>
                     </div>
                     <p class="text-[10px] text-slate-400 italic mb-5">La tarifa por hora más económica para proyectos extensos</p>
-                    
+
                     <ul class="space-y-4 text-xs text-slate-300 font-light mb-6">
                         <li class="flex items-start gap-3">
                             <i class="fa-solid fa-check text-guru-green mt-1 text-xs"></i>
@@ -698,30 +1239,23 @@
                         </li>
                     </ul>
                 </div>
-                
-                <!-- Enlace al WhatsApp Directo de Andrea (573157800532 - Mensaje Corto y Abierto) -->
-                <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20quiero%20agendar%20mi%20mentor%C3%ADa%20personalizada%20de%208%20horas%20GURU%20para%20coordinar%20los%20temas%20a%20trabajar%20contigo." 
-                   target="_blank" 
-                   class="mt-8 py-3.5 text-center bg-slate-800/50 border border-transparent hover:border-guru-green text-white hover:text-guru-green font-montserrat font-bold text-[10px] uppercase tracking-widest rounded-xl transition-all">
+
+                <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20quiero%20agendar%20mi%20mentor%C3%ADa%20personalizada%20de%208%20horas%20GURU%20para%20coordinar%20los%20temas%20a%20trabajar%20contigo."
+                   target="_blank"
+                   class="mt-8 py-3.5 text-center bg-slate-800/50 border border-transparent hover:border-guru-green text-white hover:text-guru-green font-montserrat font-bold text-[10px] uppercase tracking-widest rounded-xl transition-all"
+                   onclick="playSound('pop')">
                     Reservar Intensiva
                 </a>
             </div>
         </div>
     </section>
 
-
-
-
-    <!-- 4. SECCIÓN: METODOLOXÍA FAR (PISO 1.5 - DESEÑO CONECTADO) -->
+    <!-- 4. SECCIÓN: METODOLOGÍA FAR (PISO 1.5 - DISEÑO CONECTADO) -->
     <section id="metodologia" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full scroll-mt-24">
-       
         <div class="glass-panel rounded-[2.5rem] bg-gradient-to-br from-slate-900/80 to-[#090d16] p-8 sm:p-12 lg:p-16 border border-white/5 relative overflow-hidden">
             <!-- Glows internos -->
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-guru-cyan to-transparent opacity-30"></div>
             <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-guru-cyan/5 rounded-full blur-[80px]"></div>
-
-
-
 
             <div class="text-center mb-16 relative z-10">
                 <span class="text-guru-cyan font-bold text-[10px] sm:text-xs uppercase tracking-widest block mb-3"><i class="fa-solid fa-compass mr-1"></i> El Camino Seguro</span>
@@ -729,17 +1263,10 @@
                 <p class="text-sm text-slate-400 mt-4 max-w-2xl mx-auto font-light">El sistema comprobado de Andrea Castro para implementar tus Sistemas de Gestión sin paralizar tu operación.</p>
             </div>
 
-
-
-
-            <!-- Grella Conectada FAR -->
+            <!-- Grilla Conectada FAR -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center relative z-10">
-               
-                <!-- Liña conectora visible só en desktop -->
+                <!-- Línea conectora visible solo en desktop -->
                 <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-[1px] bg-gradient-to-r from-transparent via-guru-cyan/30 to-transparent -z-10"></div>
-
-
-
 
                 <!-- F: Formación -->
                 <div class="space-y-5 relative">
@@ -753,9 +1280,6 @@
                     </p>
                 </div>
 
-
-
-
                 <!-- A: Acción -->
                 <div class="space-y-5 relative">
                     <div class="w-20 h-20 rounded-full bg-slate-950 border border-guru-cyan/40 flex items-center justify-center text-guru-cyan text-3xl mx-auto shadow-[0_0_20px_rgba(0,243,255,0.15)] relative">
@@ -767,9 +1291,6 @@
                     </p>
                 </div>
 
-
-
-
                 <!-- R: Resultados -->
                 <div class="space-y-5 relative">
                     <div class="w-20 h-20 rounded-full bg-slate-950 border border-guru-cyan/40 flex items-center justify-center text-guru-cyan text-3xl mx-auto shadow-[0_0_20px_rgba(0,243,255,0.15)] relative">
@@ -780,32 +1301,23 @@
                         Entregables listos, auditables y estructurados, de acuerdo a la actividad económica de tu organización.
                     </p>
                 </div>
-
-
-
-
             </div>
         </div>
     </section>
-
-
-
 
     <!-- 5. SECCIÓN CTA: EL GRAN LLAMADO A LA ACCIÓN -->
     <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 text-center w-full">
         <div class="glass-panel bg-gradient-to-b from-guru-navy/30 to-slate-900 p-8 sm:p-16 rounded-[2.5rem] border border-guru-cyan/30 shadow-[0_0_40px_rgba(0,243,255,0.15)] relative overflow-hidden">
             <div class="absolute -right-24 -top-24 w-64 h-64 bg-guru-cyan/10 rounded-full blur-[80px] pointer-events-none"></div>
             <div class="absolute -left-24 -bottom-24 w-64 h-64 bg-guru-electric/10 rounded-full blur-[80px] pointer-events-none"></div>
-           
-            <!-- Título Premium con Degradado "Cyber-Glow" -->
+
             <h2 class="font-montserrat font-black text-3xl sm:text-4xl lg:text-5xl text-white mb-6 uppercase leading-tight tracking-tight relative z-10">
                 ¿Listo para llevar el cumplimiento de tu empresa <span class="text-transparent bg-clip-text bg-gradient-to-r from-guru-cyan via-white to-guru-electric">al siguiente nivel?</span>
             </h2>
             <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light relative z-10">
                 Agenda hoy mismo una sesión de evaluación gratuita con Andrea Castro. Analizaremos el estado actual de tu gestión y descubriremos cómo optimizar tus sistemas sin asfixiar tu operación.
             </p>
-           
-             <!-- Botón con Enlace directo al WhatsApp de Andrea (3157800532) - Efecto Hover Blanco & Clic Físico -->
+
             <a href="https://api.whatsapp.com/send?phone=573157800532&text=Hola%20Andrea%2C%20quiero%20agendar%20mi%20sesi%C3%B3n%20de%20evaluaci%C3%B3n%20gratuita%20para%20mi%20empresa."
                target="_blank"
                class="px-8 py-5 bg-gradient-to-r from-guru-cyan to-guru-electric hover:from-white hover:to-white text-slate-950 font-montserrat font-black text-xs sm:text-sm uppercase tracking-widest rounded-2xl transition-all duration-300 shadow-[0_0_20px_rgba(0,243,255,0.3)] hover:shadow-[0_0_35px_rgba(255,255,255,0.8)] hover:scale-105 active:scale-95 inline-flex items-center gap-3 relative z-10"
@@ -814,9 +1326,6 @@
             </a>
         </div>
     </section>
-
-
-
 
     <!-- 6. FOOTER CORPORATIVO -->
     <footer class="relative z-10 w-full bg-[#05080f] border-t border-white/5 py-8 text-center text-xs text-slate-500 font-poppins">
@@ -829,43 +1338,51 @@
         </div>
     </footer>
 
+    <!-- MENÚ DE NAVEGACIÓN MÓVIL (ESTILO MICRO-ISLA CYBERPUNK) -->
+    <nav class="lg:hidden fixed bottom-4 left-0 right-0 mx-auto w-[93%] max-w-[400px] bg-[#0f172a]/95 backdrop-blur-xl border border-[#439ae7]/30 rounded-full shadow-[0_15px_35px_rgba(0,0,0,0.7)] px-4 py-2 pointer-events-auto" style="z-index: 9999 !important;">
+        <div class="flex justify-between items-center relative">
+            <!-- 1. Inicio -->
+            <a href="#inicio" class="flex flex-col items-center gap-1 p-1 w-12 text-[#00f3ff] transition-all">
+                <i class="fa-solid fa-house text-sm"></i>
+                <span class="text-[6px] font-black uppercase tracking-widest text-center">Inicio</span>
+            </a>
 
+            <!-- 2. Ecosistema -->
+            <a href="#academia-highlight" class="flex flex-col items-center gap-1 p-1 w-16 text-slate-400 active:text-[#00f3ff] transition-all">
+                <i class="fa-solid fa-rocket text-sm"></i>
+                <span class="text-[6px] font-black uppercase tracking-widest text-center">Ecosistema</span>
+            </a>
 
+            <!-- 3. Consultorías -->
+            <a href="#servicios" class="flex flex-col items-center gap-1 p-1 w-16 text-slate-400 active:text-[#00f3ff] transition-all">
+                <i class="fa-solid fa-briefcase text-sm"></i>
+                <span class="text-[6px] font-black uppercase tracking-widest text-center">Consultorías</span>
+            </a>
 
-    <!-- LÓXICA DE PARTÍCULAS -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+            <!-- 4. Mentorías -->
+            <a href="#mentorias" class="flex flex-col items-center gap-1 p-1 w-16 text-slate-400 active:text-[#00f3ff] transition-all">
+                <i class="fa-solid fa-users text-sm"></i>
+                <span class="text-[6px] font-black uppercase tracking-widest text-center">Mentorías</span>
+            </a>
+
+            <!-- 5. GURU VIP -->
+            <a href="https://vip.andreacastrosst.com/" class="flex flex-col items-center gap-1 p-1 w-16 text-amber-400 active:text-[#00f3ff] transition-all">
+                <i class="fa-solid fa-crown text-sm"></i>
+                <span class="text-[6px] font-black uppercase tracking-widest text-center">GURU VIP</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- LÓGICA DE PARTÍCULAS NO BLOQUEANTE + FALLBACK NATIVO OFFLINE Y SINTETIZADOR DE AUDIO -->
     <script>
-        if (typeof particlesJS !== 'undefined') {
-            particlesJS("particles-js", {
-                "particles": {
-                    "number": { "value": 25, "density": { "enable": true, "value_area": 900 } },
-                    "color": { "value": "#00f3ff" },
-                    "shape": { "type": "circle" },
-                    "opacity": { "value": 0.3, "random": false, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
-                    "size": { "value": 3, "random": true, "anim": { "enable": false } },
-                    "line_linked": { "enable": true, "distance": 150, "color": "#00f3ff", "opacity": 0.15, "width": 1.5 },
-                    "move": { "enable": true, "speed": 0.8, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false, "attract": { "enable": true, "rotateX": 600, "rotateY": 1200 } }
-                },
-                "interactivity": {
-                    "detect_on": "window",
-                    "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
-                    "modes": { "grab": { "distance": 180, "line_linked": { "opacity": 0.4 } } }
-                },
-                "retina_detect": false
-            });
-        }
-
-
-
-
-        // --- SINTETIZADOR DE AUDIO ---
+        // 1. SINTETIZADOR DE AUDIO WEB AUDIO API (Cero latencia)
         let audioCtx;
         function initAudio() {
             if (!audioCtx) {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             }
         }
-       
+
         function playSound(type) {
             try {
                 initAudio();
@@ -874,56 +1391,103 @@
                 const gain = audioCtx.createGain();
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-               
+
                 if (type === 'pop') {
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(600, audioCtx.currentTime);
                     osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
                     gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
                     gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.1);
-                    osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
                 }
             } catch (e) {}
         }
+
+        // 2. CONFIGURACIÓN OFICIAL DE PARTÍCULAS + CONTINGENCIA NATIVA EN CANVAS SI EL FIREWALL BLOQUEA JSDELIVR
+        function initGuruParticles() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS("particles-js", {
+                    "particles": {
+                        "number": { "value": 25, "density": { "enable": true, "value_area": 900 } },
+                        "color": { "value": "#00f3ff" },
+                        "shape": { "type": "circle" },
+                        "opacity": { "value": 0.3, "random": false, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+                        "size": { "value": 3, "random": true, "anim": { "enable": false } },
+                        "line_linked": { "enable": true, "distance": 150, "color": "#00f3ff", "opacity": 0.15, "width": 1.5 },
+                        "move": { "enable": true, "speed": 0.8, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false, "attract": { "enable": true, "rotateX": 600, "rotateY": 1200 } }
+                    },
+                    "interactivity": {
+                        "detect_on": "window",
+                        "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                        "modes": { "grab": { "distance": 180, "line_linked": { "opacity": 0.4 } } }
+                    },
+                    "retina_detect": false
+                });
+            } else {
+                initNativeParticlesFallback();
+            }
+        }
+
+        function initNativeParticlesFallback() {
+            const container = document.getElementById("particles-js");
+            if (!container || container.querySelector("canvas")) return;
+            const canvas = document.createElement("canvas");
+            container.appendChild(canvas);
+            const ctx = canvas.getContext("2d");
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            const numNodes = width < 640 ? 18 : 28;
+            const nodes = [];
+
+            for (let i = 0; i < numNodes; i++) {
+                nodes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    r: Math.random() * 2 + 1
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = "rgba(0, 243, 255, 0.3)";
+                ctx.strokeStyle = "rgba(0, 243, 255, 0.12)";
+                ctx.lineWidth = 1.2;
+
+                for (let i = 0; i < numNodes; i++) {
+                    const n = nodes[i];
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < 0 || n.x > width) n.vx *= -1;
+                    if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    for (let j = i + 1; j < numNodes; j++) {
+                        const m = nodes[j];
+                        if (Math.hypot(n.x - m.x, n.y - m.y) < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(m.x, m.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener("resize", () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            draw();
+        }
     </script>
-    <!-- MENÚ DE NAVEGACIÓN MÓVIL (ESTILO MICRO-ISLA CYBERPUNK) -->
-<nav class="lg:hidden fixed bottom-4 left-0 right-0 mx-auto w-[93%] max-w-[400px] bg-[#0f172a]/95 backdrop-blur-xl border border-[#439ae7]/30 rounded-full shadow-[0_15px_35px_rgba(0,0,0,0.7)] px-4 py-2 pointer-events-auto" style="z-index: 9999 !important;">
-    <div class="flex justify-between items-center relative">
-        <!-- 1. Inicio -->
-        <a href="#inicio" class="flex flex-col items-center gap-1 p-1 w-12 text-[#00f3ff] transition-all">
-            <i class="fa-solid fa-house text-sm"></i>
-            <span class="text-[6px] font-black uppercase tracking-widest text-center">Inicio</span>
-        </a>
-
-        <!-- 2. Ecosistema -->
-        <a href="#academia-highlight" class="flex flex-col items-center gap-1 p-1 w-16 text-slate-400 active:text-[#00f3ff] transition-all">
-            <i class="fa-solid fa-rocket text-sm"></i>
-            <span class="text-[6px] font-black uppercase tracking-widest text-center">Ecosistema</span>
-        </a>
-
-        <!-- 3. Consultorías -->
-        <a href="#servicios" class="flex flex-col items-center gap-1 p-1 w-16 text-slate-400 active:text-[#00f3ff] transition-all">
-            <i class="fa-solid fa-briefcase text-sm"></i>
-            <span class="text-[6px] font-black uppercase tracking-widest text-center">Consultorías</span>
-        </a>
-
-        <!-- 4. Mentorías -->
-        <a href="#mentorias" class="flex flex-col items-center gap-1 p-1 w-16 text-slate-400 active:text-[#00f3ff] transition-all">
-            <i class="fa-solid fa-users text-sm"></i>
-            <span class="text-[6px] font-black uppercase tracking-widest text-center">Mentorías</span>
-        </a>
-
-        <!-- 5. GURU VIP -->
-        <a href="https://vip.andreacastrosst.com/" class="flex flex-col items-center gap-1 p-1 w-16 text-amber-400 active:text-[#00f3ff] transition-all">
-            <i class="fa-solid fa-crown text-sm"></i>
-            <span class="text-[6px] font-black uppercase tracking-widest text-center">GURU VIP</span>
-        </a>
-    </div>
-</nav>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer onload="initGuruParticles()" onerror="initNativeParticlesFallback()"></script>
 </body>
 </html>
-
-
-
-
-
