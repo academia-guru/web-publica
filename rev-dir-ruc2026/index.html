@@ -350,7 +350,7 @@
 
     .flight-fill {
       height: 100%;
-      width: 17%;
+      width: 6%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
       transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -699,10 +699,167 @@
       color: var(--text-muted);
     }
 
+    /* FILTROS DE NAVEGACIÓN (16 ENTRADAS + ESTACIÓN 17 SALIDA) */
+    .filter-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-heading);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-pill-btn.active {
+      background: rgba(0, 229, 255, 0.14);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .filter-pill-btn.gold-filter.active {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      box-shadow: var(--shadow-gold);
+    }
+
     .stations-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .stations-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .stations-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 1140px) {
+      .stations-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .station-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 11px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 94px;
+      position: relative;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .station-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .station-btn.active {
+      border: 2px solid var(--accent-cyan);
+      background: linear-gradient(160deg, rgba(0, 229, 255, 0.14), var(--bg-surface-strong));
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Estilo especial para el Punto 17: Última Estación (Salida Plan de Acción 2027) */
+    .station-btn.is-salida {
+      border-color: rgba(212, 175, 55, 0.48);
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.11), var(--bg-surface));
+    }
+
+    .station-btn.is-salida .station-num {
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--accent-gold);
+    }
+
+    .station-btn.is-salida.active {
+      border: 2px solid var(--accent-gold);
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.2), var(--bg-surface-strong));
+      box-shadow: var(--shadow-gold);
+    }
+
+    .station-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 4px;
+    }
+
+    .station-num {
+      font-family: var(--font-heading);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--accent-cyan);
+    }
+
+    .station-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      background: var(--track-bg);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .station-btn.visited .station-check {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .station-name {
+      font-family: var(--font-heading);
+      font-size: 11.2px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .station-kpi-hint {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     @media (min-width: 640px) {
@@ -1001,65 +1158,158 @@
     }
 
     /* =====================================================================
-       MINI-JUEGO INTERACTIVO PARA COLABORADORES ("RETO DE VUELO SSTA 2026")
+       TABLERO GRÁFICO INTERACTIVO SSTA 2026 (SVG PURO / CERO LIBRERÍAS)
        ===================================================================== */
-    .quiz-card {
+    .analytics-card {
       background: linear-gradient(145deg, var(--bg-surface-strong), var(--bg-elevated));
-      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border: 1.5px solid var(--border-strong);
       border-radius: 24px;
       padding: 22px 18px;
       box-shadow: var(--shadow-card);
     }
 
     @media (min-width: 640px) {
-      .quiz-card { padding: 28px 30px; }
+      .analytics-card { padding: 28px 30px; }
     }
 
-    .quiz-option {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 14px;
-      border-radius: 14px;
+    .chart-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      margin-bottom: 18px;
+    }
+
+    .chart-tab-btn {
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      text-align: left;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.18s ease;
-    }
-
-    .quiz-option:hover:not(:disabled) {
-      border-color: var(--accent-cyan);
-      transform: translateX(3px);
-    }
-
-    .quiz-option.correct {
-      border-color: var(--accent-emerald);
-      background: rgba(16, 185, 129, 0.14);
-    }
-
-    .quiz-option.wrong {
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, 0.12);
-    }
-
-    .quiz-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(0, 229, 255, 0.12);
-      color: var(--accent-cyan);
       font-family: var(--font-heading);
-      font-weight: 900;
-      font-size: 12px;
-      display: inline-flex;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .chart-tab-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .chart-tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(16, 185, 129, 0.12));
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    }
+
+    @media (min-width: 860px) {
+      .analytics-grid {
+        grid-template-columns: 290px 1fr;
+      }
+    }
+
+    .donut-showcase {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .chart-bars-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .vbar-columns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: end;
+      height: 190px;
+      padding: 18px 8px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .vbar-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .vbar-pillar {
+      width: 100%;
+      max-width: 54px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-emerald));
+      box-shadow: 0 6px 18px rgba(0, 229, 255, 0.22);
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vbar-pillar.gold {
+      background: linear-gradient(180deg, #f59e0b, #d4af37);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.24);
+    }
+
+    .vbar-val {
+      font-family: var(--font-heading);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .vbar-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .rings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .rings-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .ring-mini-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
     }
 
     /* =====================================================================
@@ -1349,6 +1599,10 @@
           Mensaje 2026–2027
         </button>
 
+        <button type="button" id="sound-toggle-btn" class="theme-btn" onclick="toggleSound()" title="Activar / Silenciar Sonidos" aria-label="Activar / Silenciar Sonidos">
+          <span id="sound-icon-wrap"></span>
+        </button>
+
         <button type="button" id="theme-toggle-btn" class="theme-btn" onclick="toggleTheme()" title="Cambiar Modo Claro / Oscuro" aria-label="Cambiar Modo Claro / Oscuro">
           <span id="theme-icon-wrap"></span>
         </button>
@@ -1367,7 +1621,7 @@
         <div class="flight-track">
           <div id="flight-fill-bar" class="flight-fill"></div>
         </div>
-        <span id="flight-count-label" class="flight-count">1 / 6 Estaciones</span>
+        <span id="flight-count-label" class="flight-count">1 / 17 Estaciones</span>
       </div>
     </div>
   </header>
@@ -1380,9 +1634,9 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="pill-row">
-            <span class="status-pill"><span class="pulse-dot"></span> RUC Renovado 100%</span>
-            <span class="status-pill gold">ISO 9001 &amp; ISO 14001</span>
-            <span class="status-pill emerald">SSTA 2026</span>
+            <span class="status-pill"><span class="pulse-dot"></span> Revisión Gerencial RUC &amp; SSTA</span>
+            <span class="status-pill gold">16 Entradas + Plan 2027</span>
+            <span class="status-pill emerald">Vigencia 2026</span>
           </div>
 
           <h2 class="hero-heading">
@@ -1432,74 +1686,7 @@
     </section>
 
     <!-- ===================================================================
-         HUD MACRO DE 4 INDICADORES CLAVE (DATOS EXACTOS EXCEL 2026)
-         =================================================================== -->
-    <section class="section-block" aria-label="Indicadores principales 2026">
-      <div class="kpi-hud-grid">
-        <!-- KPI 1 -->
-        <article class="kpi-tile">
-          <div class="kpi-top">
-            <span class="kpi-label">Objetivos SSTA</span>
-            <div class="kpi-icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18" />
-                <path d="m19 9-5 5-4-4-3 3" />
-              </svg>
-            </div>
-          </div>
-          <div class="kpi-value" style="color:var(--accent-cyan);">97,83%</div>
-          <p class="kpi-sub">Cumplimiento global (4 de 6 objetivos al 100% de la meta).</p>
-        </article>
-
-        <!-- KPI 2 -->
-        <article class="kpi-tile">
-          <div class="kpi-top">
-            <span class="kpi-label">Blindaje Legal</span>
-            <div class="kpi-icon-box" style="color:var(--accent-emerald); border-color:rgba(16,185,129,0.35); background:rgba(16,185,129,0.1);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </div>
-          </div>
-          <div class="kpi-value" style="color:var(--accent-emerald);">100%</div>
-          <p class="kpi-sub">608 requisitos legales SST y 130 normas ambientales cumplidas.</p>
-        </article>
-
-        <!-- KPI 3 -->
-        <article class="kpi-tile">
-          <div class="kpi-top">
-            <span class="kpi-label">Salud &amp; Asistencia</span>
-            <div class="kpi-icon-box" style="color:var(--accent-gold); border-color:rgba(212,175,55,0.38); background:rgba(212,175,55,0.1);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-              </svg>
-            </div>
-          </div>
-          <div class="kpi-value" style="color:var(--accent-gold);">0 Días</div>
-          <p class="kpi-sub">Ausentismo por SST, 0 enfermedades laborales y 99% asistencia anual.</p>
-        </article>
-
-        <!-- KPI 4 -->
-        <article class="kpi-tile">
-          <div class="kpi-top">
-            <span class="kpi-label">Inspecciones</span>
-            <div class="kpi-icon-box" style="color:var(--accent-purple); border-color:rgba(168,85,247,0.38); background:rgba(168,85,247,0.1);">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-                <path d="m8 11 2 2 4-4" />
-              </svg>
-            </div>
-          </div>
-          <div class="kpi-value" style="color:var(--accent-purple);">100%</div>
-          <p class="kpi-sub">Cobertura en los 4 trimestres, 98% presupuesto y 0% recurrencia.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         EXPLORADOR INTERACTIVO POR 6 ESTACIONES DE VUELO
+         EXPLORADOR INTERACTIVO: 16 ENTRADAS + ESTACIÓN 17 (SALIDA PLAN 2027)
          =================================================================== -->
     <section id="cabina-estaciones" class="section-block">
       <div class="section-header-bar">
@@ -1508,87 +1695,66 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 6h16M11 6v4M7 14h9a4 4 0 0 1 4 4v1H9a4 4 0 0 1-4-4v-1ZM7 15H3l-1-2M8 21h10" />
             </svg>
-            Bitácora Interactiva SSTA &amp; RUC 2026
+            Bitácora Oficial: 16 Entradas y Plan de Acción 2027
           </h2>
-          <p class="section-subtitle">Toca cada estación de vuelo para descubrir nuestros resultados clave del año.</p>
+          <p class="section-subtitle">Selecciona cualquiera de las 16 entradas evaluadas o ve directo a la estación 17 (Salida: Plan de Acción 2027).</p>
         </div>
       </div>
 
-      <!-- Botonera de 6 Estaciones -->
-      <div class="stations-grid" role="tablist" aria-label="Estaciones de la Revisión por la Dirección">
-        <button type="button" class="station-btn active visited" id="st-btn-0" onclick="selectStation(0)">
-          <div class="station-top">
-            <span class="station-num">Estación 01</span>
-            <span class="station-check">✓</span>
-          </div>
-          <div class="station-name">Objetivos SSTA (97,83%)</div>
+      <!-- Filtros rápidos para explorar las 16 Entradas y la Salida 17 -->
+      <div class="filter-pills-bar" role="group" aria-label="Filtrar temas de la revisión">
+        <button type="button" id="flt-all" class="filter-pill-btn active" onclick="filterStations('all')">
+          Todas las Estaciones (17)
         </button>
-
-        <button type="button" class="station-btn" id="st-btn-1" onclick="selectStation(1)">
-          <div class="station-top">
-            <span class="station-num">Estación 02</span>
-            <span class="station-check">2</span>
-          </div>
-          <div class="station-name">Políticas, ISO &amp; RUC</div>
+        <button type="button" id="flt-entradas" class="filter-pill-btn" onclick="filterStations('entrada')">
+          Entradas SSTA (1 a 16)
         </button>
-
-        <button type="button" class="station-btn" id="st-btn-2" onclick="selectStation(2)">
-          <div class="station-top">
-            <span class="station-num">Estación 03</span>
-            <span class="station-check">3</span>
-          </div>
-          <div class="station-name">Cuidado, Salud e Inspecciones</div>
-        </button>
-
-        <button type="button" class="station-btn" id="st-btn-3" onclick="selectStation(3)">
-          <div class="station-top">
-            <span class="station-num">Estación 04</span>
-            <span class="station-check">4</span>
-          </div>
-          <div class="station-name">Desempeño Ambiental</div>
-        </button>
-
-        <button type="button" class="station-btn" id="st-btn-4" onclick="selectStation(4)">
-          <div class="station-top">
-            <span class="station-num">Estación 05</span>
-            <span class="station-check">5</span>
-          </div>
-          <div class="station-name">Comités, PTA &amp; Recursos</div>
-        </button>
-
-        <button type="button" class="station-btn" id="st-btn-5" onclick="selectStation(5)">
-          <div class="station-top">
-            <span class="station-num">Estación 06</span>
-            <span class="station-check">6</span>
-          </div>
-          <div class="station-name">Ruta de Vuelo 2027</div>
+        <button type="button" id="flt-salida" class="filter-pill-btn gold-filter" onclick="filterStations('salida')">
+          ★ Estación 17: Plan de Acción 2027 (Salida)
         </button>
       </div>
+
+      <!-- Botonera Dinámica de las 17 Estaciones (16 Entradas + 1 Salida) -->
+      <div id="stations-grid" class="stations-grid" role="tablist" aria-label="16 Entradas y Salida Plan de Acción 2027"></div>
 
       <!-- Visor Dinámico de la Estación Seleccionada -->
       <div id="cockpit-stage" class="cockpit-stage" aria-live="polite"></div>
     </section>
 
     <!-- ===================================================================
-         MINI-RETO INTERACTIVO TIPO JUEGO ("TRIVIA RELÁMPAGO SSTA 2026")
+         TABLERO GRÁFICO INTERACTIVO DE DESEMPEÑO SSTA & RUC 2026
          =================================================================== -->
-    <section class="section-block">
-      <div class="quiz-card">
-        <div class="section-header-bar" style="margin-bottom:10px;">
+    <section class="section-block" aria-label="Visualización gráfica de resultados 2026">
+      <div class="analytics-card">
+        <div class="section-header-bar" style="margin-bottom:4px;">
           <div>
-            <span class="status-pill gold" style="margin-bottom:8px;">
+            <span class="status-pill" style="margin-bottom:8px;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                <path d="M3 3v18h18" />
+                <rect x="7" y="10" width="3" height="8" rx="1" />
+                <rect x="12" y="6" width="3" height="12" rx="1" />
+                <rect x="17" y="13" width="3" height="5" rx="1" />
               </svg>
-              Misión Interactiva • Pon a Prueba tu Radar SSTA
+               Telemetría Visual SSTA • Datos Oficiales 2026
             </span>
-            <h3 class="section-title">Reto Relámpago de Cultura SSTA 2026</h3>
-            <p class="section-subtitle">Responde 3 preguntas rápidas sobre nuestros logros del año y desbloquea tu insignia de tripulación segura.</p>
+            <h3 class="section-title">Radiografía Gráfica de Nuestro Desempeño 2026</h3>
+            <p class="section-subtitle">Cambia entre las vistas gráficas para analizar el cumplimiento ponderado, la ejecución anual y el blindaje normativo.</p>
           </div>
-          <span id="quiz-progress-pill" class="badge-mini badge-cyan">Pregunta 1 de 3</span>
         </div>
 
-        <div id="quiz-body" style="margin-top:14px;"></div>
+        <div class="chart-tabs" role="tablist">
+          <button type="button" id="ctab-objetivos" class="chart-tab-btn active" onclick="renderAnalyticsTab('objetivos')">
+            📊 1. Ponderación Objetivos (97,83%)
+          </button>
+          <button type="button" id="ctab-ejecucion" class="chart-tab-btn" onclick="renderAnalyticsTab('ejecucion')">
+            📈 2. PTA, Inspecciones y Recursos
+          </button>
+          <button type="button" id="ctab-blindaje" class="chart-tab-btn" onclick="renderAnalyticsTab('blindaje')">
+            🛡️ 3. Blindaje Legal y Salud Integral
+          </button>
+        </div>
+
+        <div id="analytics-viewport"></div>
       </div>
     </section>
   </main>
@@ -1765,6 +1931,121 @@
        MOTOR INTERACTIVO JAVASCRIPT VANILLA (DATOS 100% DEL EXCEL SSTA/RUC)
        ===================================================================== -->
   <script>
+    /* 0. MOTOR DE SONIDO TÁCTIL Y CELEBRACIÓN (WEB AUDIO API • 0 KB / 0 CDN) */
+    let sisAudioCtx = null;
+    let sisSoundMuted = false;
+    let lastSpecialSoundTime = 0;
+
+    (function initSavedSoundPref() {
+      try {
+        sisSoundMuted = localStorage.getItem('sis_ruc2026_muted') === '1';
+      } catch (e) {}
+    })();
+
+    function getAudioCtx() {
+      if (sisSoundMuted) return null;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sisAudioCtx) sisAudioCtx = new AudioCtx();
+        if (sisAudioCtx.state === 'suspended') sisAudioCtx.resume();
+        return sisAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playSound(type = 'pop') {
+      if (sisSoundMuted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+
+        if (type === 'confetti') {
+          lastSpecialSoundTime = performance.now();
+          // Pop de estallido de confeti + arpegio luminoso de celebración
+          const popOsc = ctx.createOscillator();
+          const popGain = ctx.createGain();
+          popOsc.type = 'triangle';
+          popOsc.frequency.setValueAtTime(210, now);
+          popOsc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
+          popGain.gain.setValueAtTime(0.14, now);
+          popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          popOsc.connect(popGain);
+          popGain.connect(ctx.destination);
+          popOsc.start(now);
+          popOsc.stop(now + 0.12);
+
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const start = now + 0.04 + idx * 0.065;
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.11, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.3);
+          });
+          return;
+        }
+
+        if (type === 'salida') {
+          lastSpecialSoundTime = performance.now();
+          // Acorde dorado ejecutivo para la Estación 17 (Plan 2027)
+          [587.33, 880, 1174.66].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const start = now + idx * 0.05;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.09, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.24);
+          });
+          return;
+        }
+
+        // Sonido táctil limpio ('pop' / clic de interfaz)
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(820, now + 0.075);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.085);
+      } catch (e) {}
+    }
+
+    function renderSoundIcon() {
+      const wrap = document.getElementById('sound-icon-wrap');
+      if (!wrap) return;
+      wrap.innerHTML = sisSoundMuted
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    }
+
+    function toggleSound() {
+      sisSoundMuted = !sisSoundMuted;
+      try { localStorage.setItem('sis_ruc2026_muted', sisSoundMuted ? '1' : '0'); } catch (e) {}
+      renderSoundIcon();
+      if (!sisSoundMuted) playSound('salida');
+    }
+
     /* 1. ICONOS SOL / LUNA PARA MODO CLARO Y OSCURO */
     function renderThemeIcon() {
       const wrap = document.getElementById('theme-icon-wrap');
@@ -1790,13 +2071,55 @@
       renderThemeIcon();
     }
 
-    /* 2. BASE DE DATOS EXACTA DE LAS 6 ESTACIONES (17 TEMAS DEL EXCEL SSTA / RUC) */
+    /* 2. CATÁLOGO OFICIAL COMPLETO: 16 ENTRADAS + PUNTO 17 SALIDA (PLAN DE ACCIÓN 2027) */
     const STATIONS = [
       {
-        tag: 'ESTACIÓN 01 • CUMPLIMIENTO ESTRATÉGICO',
-        title: 'Objetivos SSTA 2026: 97,83% de Cumplimiento Global',
+        num: 1,
+        kind: 'entrada',
+        shortTitle: 'Política SSTA',
+        kpiHint: '9 Políticas • Dec. 1040',
+        tag: 'ENTRADA 01 DE 16 • DIRECCIONAMIENTO',
+        title: '1. Política SSTA y Actualización Reglamentaria',
+        badge: 'Decreto 1040 Integrado',
+        summary: 'En mayo de 2026 se puso a disposición de la Alta Gerencia el paquete documental de políticas y reglamentos para su análisis, actualización y aprobación, sumado a la actualización normativa de noviembre de 2026.',
+        renderHtml: () => `
+          <div class="info-card" style="margin-bottom:14px;">
+            <div class="info-card-title">
+              <span>Paquete Documental Revisado y Aprobado (9 Documentos)</span>
+              <span class="badge-mini badge-ok">Aprobado 2026</span>
+            </div>
+            <div class="chip-list">
+              <span class="doc-chip">✓ Política del SIG (SSTA)</span>
+              <span class="doc-chip">✓ Prevención de Acoso Laboral y Sexual</span>
+              <span class="doc-chip">✓ Política de Desconexión Laboral</span>
+              <span class="doc-chip">✓ Prevención Consumo Sustancias Psicoactivas (Personal Aeronáutico)</span>
+              <span class="doc-chip">✓ Tratamiento de Datos Personales</span>
+              <span class="doc-chip">✓ Política de Seguridad Operacional</span>
+              <span class="doc-chip">✓ Anticorrupción y Antisoborno</span>
+              <span class="doc-chip">✓ Código de Ética</span>
+              <span class="doc-chip">✓ Reglamento de Higiene y Seguridad Industrial</span>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">
+              <span>Actualización Normativa Destacada (Noviembre 2026)</span>
+              <span class="badge-mini badge-cyan">Decreto 1040</span>
+            </div>
+            <p class="info-card-text">
+              Se realizó la última actualización integral a la <strong>Política de Prevención de Acoso Laboral y Sexual</strong>, incorporando los lineamientos establecidos en el <strong>Decreto 1040</strong>.
+            </p>
+          </div>
+        `
+      },
+      {
+        num: 2,
+        kind: 'entrada',
+        shortTitle: 'Objetivos SSTA',
+        kpiHint: '97,83% Global (4/6 al 100%)',
+        tag: 'ENTRADA 02 DE 16 • METAS ESTRATÉGICAS',
+        title: '2. Objetivos SSTA: 97,83% de Cumplimiento Global',
         badge: '4 de 6 Metas al 100%',
-        summary: 'El Sistema Integrado de Gestión alcanzó un desempeño sobresaliente del 97,83% frente a los objetivos SSTA trazados para el cierre de 2026, logrando el 100% de la meta en cuatro de los seis frentes estratégicos.',
+        summary: 'Para el cierre del periodo 2026, el sistema alcanza un cumplimiento global del 97,83% frente a los objetivos SSTA trazados, logrando el 100% de la meta en cuatro (4) de los seis (6) objetivos establecidos.',
         renderHtml: () => `
           <div class="cards-2col">
             <div class="info-card">
@@ -1806,299 +2129,607 @@
                   <span class="badge-mini badge-ok">16,00% / 16,00% (100%)</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-                <p class="info-card-text">Operaciones aéreas seguras cumpliendo las especificaciones de cada cliente e integrando a todas las partes interesadas.</p>
+                <p class="info-card-text">Operaciones seguras cumpliendo especificaciones de cada cliente e integrando a las partes interesadas.</p>
               </div>
-
               <div class="bar-row" style="margin-top:8px;">
                 <div class="bar-meta">
                   <span>2. Gestión de peligros y riesgos</span>
-                  <span class="badge-mini badge-gap">15,89% / 16,00% (-0,11%)</span>
+                  <span class="badge-mini badge-gap">15,89% / 16,00% (Brecha -0,11%)</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill gold" style="width:99.3%;"></div></div>
-                <p class="info-card-text">Identificación, evaluación y controles oportunos en los lugares de trabajo para evitar la materialización del riesgo.</p>
+                <p class="info-card-text">Identificar, evaluar, valorar e intervenir peligros evitando la materialización del riesgo.</p>
               </div>
-
               <div class="bar-row" style="margin-top:8px;">
                 <div class="bar-meta">
                   <span>3. Prevención de la contaminación</span>
                   <span class="badge-mini badge-ok">8,00% / 8,00% (100%)</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-                <p class="info-card-text">Control riguroso de impactos ambientales derivados del desarrollo de nuestras operaciones.</p>
+                <p class="info-card-text">Prevenir y controlar la contaminación ocasionada por el desarrollo de las actividades.</p>
               </div>
             </div>
-
             <div class="info-card">
               <div class="bar-row">
                 <div class="bar-meta">
-                  <span>4. Mejora continua y recursos del SIG</span>
-                  <span class="badge-mini badge-gap">27,94% / 30,00% (-2,06%)</span>
+                  <span>4. Mejora continua y recursos</span>
+                  <span class="badge-mini badge-gap">27,94% / 30,00% (Brecha -2,06%)</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill gold" style="width:93.1%;"></div></div>
-                <p class="info-card-text">Evaluación permanente del desempeño en Calidad, SST y Medio Ambiente asegurando los recursos necesarios.</p>
+                <p class="info-card-text">Evaluar y mejorar continuamente el desempeño del sistema garantizando los recursos necesarios.</p>
               </div>
-
               <div class="bar-row" style="margin-top:8px;">
                 <div class="bar-meta">
                   <span>5. Participación, consulta y cumplimiento legal</span>
                   <span class="badge-mini badge-ok">12,00% / 12,00% (100%)</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-                <p class="info-card-text">Toma de conciencia activa del personal y cumplimiento normativo integral en todas las actividades.</p>
+                <p class="info-card-text">Participación activa, toma de conciencia de todo el personal y cumplimiento legal integral.</p>
               </div>
-
               <div class="bar-row" style="margin-top:8px;">
                 <div class="bar-meta">
                   <span>6. Prevención de incidentes y autocuidado</span>
                   <span class="badge-mini badge-ok">18,00% / 18,00% (100%)</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-                <p class="info-card-text">Condiciones seguras para prevenir accidentes laborales, enfermedades e incidentes ambientales.</p>
+                <p class="info-card-text">Prevenir accidentes de trabajo, enfermedades laborales e incidentes ambientales.</p>
               </div>
             </div>
           </div>
         `
       },
       {
-        tag: 'ESTACIÓN 02 • GOBERNANZA, CERTIFICACIONES Y LEY',
-        title: 'Políticas Actualizadas, ISO 9001/14001, RUC y 100% Legal',
-        badge: 'Blindaje Normativo 100%',
-        summary: 'Cumplimos al 100% los compromisos de revisiones anteriores con reconocimiento externo internacional, mantuvimos al día nuestras políticas corporativas y cerramos el año con cumplimiento legal absoluto.',
-        renderHtml: () => `
-          <div class="cards-3col" style="margin-bottom:14px;">
-            <div class="info-card">
-              <div class="info-card-title">
-                <span>Certificaciones &amp; RUC</span>
-                <span class="badge-mini badge-ok">100% Cumplido</span>
-              </div>
-              <p class="info-card-text">
-                • Certificación internacional <strong>ISO 9001:2015</strong> (Calidad) e <strong>ISO 14001:2015</strong> (Ambiental).<br/>
-                • <strong>Segunda renovación satisfactoria del RUC</strong>, habilitando operaciones en contratos de alta exigencia técnica.
-              </p>
-            </div>
-
-            <div class="info-card">
-              <div class="info-card-title">
-                <span>Cumplimiento Legal</span>
-                <span class="badge-mini badge-ok">100% Vigente</span>
-              </div>
-              <p class="info-card-text">
-                • <strong>608 de 608</strong> requisitos legales aplicables en SST cumplidos al 100%.<br/>
-                • <strong>130 de 130</strong> normas identificadas en la matriz legal ambiental cumplidas al 100%.
-              </p>
-            </div>
-
-            <div class="info-card">
-              <div class="info-card-title">
-                <span>Acciones &amp; Auditorías</span>
-                <span class="badge-mini badge-cyan">90% Eficacia</span>
-              </div>
-              <p class="info-card-text">
-                • <strong>6 acciones estratégicas</strong> activadas en el segundo semestre (riesgos/causalidad operacional, formación 50h HSEQ y trazabilidad SIG).<br/>
-                • <strong>4 de 4 acciones correctivas</strong> de la auditoría RUC 2025 cerradas eficazmente.
-              </p>
-            </div>
-          </div>
-
-          <div class="info-card">
-            <div class="info-card-title">
-              <span>Paquete Documental de 9 Políticas y Reglamentos Actualizados (2026)</span>
-              <span class="badge-mini badge-cyan">Decreto 1040 Integrado</span>
-            </div>
-            <p class="info-card-text">
-              Revisión y aprobación gerencial en mayo de 2026, destacando la actualización en noviembre de 2026 de la <strong>Política de Prevención de Acoso Laboral y Sexual</strong> bajo los lineamientos del <strong>Decreto 1040</strong>:
-            </p>
-            <div class="chip-list">
-              <span class="doc-chip">✓ Política del SIG (SSTA)</span>
-              <span class="doc-chip">✓ Prevención Acoso Laboral y Sexual (Dec. 1040)</span>
-              <span class="doc-chip">✓ Desconexión Laboral</span>
-              <span class="doc-chip">✓ Prevención Sustancias Psicoactivas (Personal Aeronáutico)</span>
-              <span class="doc-chip">✓ Seguridad Operacional</span>
-              <span class="doc-chip">✓ Tratamiento de Datos Personales</span>
-              <span class="doc-chip">✓ Anticorrupción y Antisoborno</span>
-              <span class="doc-chip">✓ Código de Ética</span>
-              <span class="doc-chip">✓ Reglamento de Higiene y Seguridad Industrial</span>
-            </div>
-          </div>
-        `
-      },
-      {
-        tag: 'ESTACIÓN 03 • CUIDADO DE LAS PERSONAS Y VERIFICACIÓN EN CAMPO',
-        title: 'Salud Laboral, Asistencia del 99% e Inspecciones al 100%',
-        badge: '0% Recurrencia de Hallazgos',
-        summary: 'La prevención se vivió en campo y oficina: cero enfermedades laborales, cero días perdidos por causas SST y cobertura total del programa trimestral de inspecciones.',
+        num: 3,
+        kind: 'entrada',
+        shortTitle: 'Revisiones Anteriores',
+        kpiHint: '100% Compromisos Previos',
+        tag: 'ENTRADA 03 DE 16 • SEGUIMIENTO PREVIO',
+        title: '3. Resultados de Revisiones por la Dirección Anteriores',
+        badge: '100% Cerrado',
+        summary: 'En seguimiento a los compromisos y directrices estratégicas establecidos en revisiones previas, el proceso HSEQ presentó el cierre total de los planes prioritarios definidos para fortalecer el sistema:',
         renderHtml: () => `
           <div class="cards-2col">
             <div class="info-card">
               <div class="info-card-title">
-                <span>Salud, Accidentalidad y Asistencia</span>
-                <span class="badge-mini badge-ok">99% Asistencia</span>
+                <span>Fortalecimiento de Sistemas de Gestión</span>
+                <span class="badge-mini badge-ok">100% Cumplido</span>
               </div>
               <p class="info-card-text">
-                • <strong>0 Enfermedades Laborales</strong> y <strong>0 casos</strong> que requirieran rehabilitación, reincorporación o reubicación laboral.<br/>
-                • <strong>0 días de ausentismo asociados a SST:</strong> en todo el año solo se registraron 9 días de origen común en octubre (licencia de luto e incapacidad general), logrando un <strong>99% de asistencia global anual</strong>.<br/>
-                • <strong>Gestión de Accidentalidad:</strong> 1 accidente de trabajo registrado en agosto, reportado e investigado oportunamente con su <strong>plan de acción 100% cerrado</strong>.
+                Cierre satisfactorio de los compromisos previos de certificación en estándares internacionales de Calidad y Gestión Ambiental definidos por la dirección.
               </p>
             </div>
-
             <div class="info-card">
               <div class="info-card-title">
-                <span>Programa de Inspecciones en Campo</span>
-                <span class="badge-mini badge-ok">100% Cobertura</span>
+                <span>Compromiso RUC Periodo Anterior</span>
+                <span class="badge-mini badge-ok">100% Cumplido</span>
               </div>
               <p class="info-card-text">
-                • <strong>Cumplimiento del 100%</strong> en el I, II, III y IV trimestre del año.<br/>
-                • <strong>17 de 17 hallazgos cerrados al 100%</strong> en el tercer trimestre (16 de inspección ARL + 1 en puntos ecológicos) dentro del mismo periodo.<br/>
-                • <strong>0 recurrencias</strong> de hallazgos en todo 2026 (92% de eficacia en seguimiento global por reprogramación a cierre de año de la obra civil de ampliación del cuarto RESPEL y dique de contención para IBC).
+                Cumplimiento al 100% del compromiso previo de renovación del <strong>RUC (Registro Uniforme de Evaluación del Sistema de Gestión SSTA para Contratistas)</strong>, manteniendo la operación alineada con altos estándares.
               </p>
             </div>
           </div>
         `
       },
       {
-        tag: 'ESTACIÓN 04 • SOSTENIBILIDAD AERONÁUTICA',
-        title: 'Desempeño Ambiental y Transición Energética',
-        badge: 'Operación Sostenible',
-        summary: 'Gestionamos nuestra huella ambiental optimizando recursos, protegiendo el entorno comunitario y preparando nuestra transición hacia energía limpia.',
+        num: 4,
+        kind: 'entrada',
+        shortTitle: 'Acciones y Auditorías',
+        kpiHint: '90% Eficacia • 4/4 RUC',
+        tag: 'ENTRADA 04 DE 16 • MEJORA CONTINUA',
+        title: '4. Acciones Correctivas, Preventivas y Auditorías Internas/Externas',
+        badge: '90% Eficacia Global',
+        summary: 'Durante 2026 se alcanzó una eficacia de acciones del 90%. Tras la estabilización del área HSEQ en julio, se activaron 6 acciones estratégicas para blindar la operación y se cerraron eficazmente las acciones de la auditoría RUC anterior.',
+        renderHtml: () => `
+          <div class="cards-2col">
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>6 Acciones Estratégicas en 3 Frentes Críticos</span>
+                <span class="badge-mini badge-cyan">90% Eficacia</span>
+              </div>
+              <p class="info-card-text">
+                • <strong>Gestión de Riesgos y Calidad:</strong> Análisis de causalidad en seguridad operacional y actualización de riesgos y oportunidades.<br/>
+                • <strong>Cumplimiento y Competencias:</strong> Cierre de brechas de formación (curso 50 horas auxiliar HSEQ) y actualización de matriz legal SST y Ambiental.<br/>
+                • <strong>Consolidación Documental:</strong> Recuperación de trazabilidad y seguimiento estructurado a hallazgos de inspecciones.
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Cierre de Acciones Auditoría RUC Previa</span>
+                <span class="badge-mini badge-ok">4 de 4 Cerradas</span>
+              </div>
+              <p class="info-card-text">Se documentaron y cerraron eficazmente las 4 acciones correctivas resultantes:</p>
+              <div class="chip-list">
+                <span class="doc-chip">✓ Identificación de peligros y valoración de riesgos</span>
+                <span class="doc-chip">✓ Programas de gestión del riesgo</span>
+                <span class="doc-chip">✓ Incidentes de trabajo</span>
+                <span class="doc-chip">✓ Impacto accidentalidad</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 5,
+        kind: 'entrada',
+        shortTitle: 'Accidentalidad',
+        kpiHint: '1 Evento • Plan Cerrado',
+        tag: 'ENTRADA 05 DE 16 • ESTADÍSTICA SST',
+        title: '5. Análisis Estadístico de Accidentalidad e Investigación',
+        badge: 'Plan de Acción Cerrado',
+        summary: 'Control oportuno, investigación rigurosa y cierre efectivo de medidas preventivas frente a eventos laborales.',
+        renderHtml: () => `
+          <div class="info-card">
+            <div class="info-card-title">
+              <span>Gestión e Investigación de Eventos 2026</span>
+              <span class="badge-mini badge-ok">100% Gestionado</span>
+            </div>
+            <p class="info-card-text">
+              Durante el mes de agosto se registró <strong>un (1) accidente de trabajo</strong> en área técnica. El evento fue atendido y gestionado oportunamente mediante su reporte oficial, investigación de causas e inclusión en las estadísticas de accidentalidad. A la fecha, el <strong>plan de acción derivado de la investigación se encuentra 100% cerrado</strong>.
+            </p>
+          </div>
+        `
+      },
+      {
+        num: 6,
+        kind: 'entrada',
+        shortTitle: 'Enfermedad Laboral',
+        kpiHint: '0 Casos en 2026',
+        tag: 'ENTRADA 06 DE 16 • SALUD OCUPACIONAL',
+        title: '6. Análisis Estadístico de Enfermedad Laboral',
+        badge: '0 Casos Registrados',
+        summary: 'Seguimiento permanente a las condiciones de salud y prevención de patologías de origen laboral.',
+        renderHtml: () => `
+          <div class="info-card">
+            <div class="info-card-title">
+              <span>Incidencia y Prevalencia de Enfermedad Laboral</span>
+              <span class="badge-mini badge-ok">0 Enfermedades Laborales</span>
+            </div>
+            <p class="info-card-text">
+              Durante toda la vigencia 2026 <strong>no se han presentado enfermedades laborales</strong> en la organización, respaldando las acciones preventivas y de vigilancia de la salud en campo y oficina.
+            </p>
+          </div>
+        `
+      },
+      {
+        num: 7,
+        kind: 'entrada',
+        shortTitle: 'Desempeño Ambiental',
+        kpiHint: 'Ley 2173 • Ruido • Solar',
+        tag: 'ENTRADA 07 DE 16 • SOSTENIBILIDAD AERONÁUTICA',
+        title: '7. Revisión del Desempeño Ambiental de la Organización',
+        badge: 'Huella & Energía Limpia',
+        summary: 'En 2026 gestionamos nuestra huella ambiental optimizando recursos, mitigando riesgos legales y alineando la operación aeronáutica con la sostenibilidad.',
         renderHtml: () => `
           <div class="cards-3col">
             <div class="info-card">
               <div class="info-card-title">
-                <span>🌱 Huella de Carbono</span>
+                <span>1. Huella de Carbono</span>
                 <span class="badge-mini badge-ok">Ley 2173</span>
               </div>
               <p class="info-card-text">
-                Cumplimiento estricto de la <strong>Ley 2173</strong> mediante siembra activa de árboles e implementación del cálculo de huella de carbono con datos reales para optimizar el consumo de combustible.
+                <strong>Compensación activa:</strong> Cumplimiento estricto de la Ley 2173 mediante siembra de árboles.<br/>
+                <strong>Control y medición:</strong> Cálculo de huella de carbono con datos reales para optimizar consumo de combustible.
               </p>
             </div>
-
             <div class="info-card">
               <div class="info-card-title">
-                <span>🚁 Control de Ruido</span>
-                <span class="badge-mini badge-cyan">Flota Blindada</span>
+                <span>2. Control de Ruido</span>
+                <span class="badge-mini badge-cyan">Aeronaves</span>
               </div>
               <p class="info-card-text">
-                Mantenimiento preventivo riguroso para la aeronavegabilidad de la flota y <strong>certificados de ruido de motores actualizados</strong> bajo estándares internacionales ante autoridades y comunidades.
+                Mantenimiento preventivo de la flota y disponibilidad/actualización de <strong>certificados de ruido de motores</strong> bajo estándares internacionales ante reguladores y comunidades.
               </p>
             </div>
-
             <div class="info-card">
               <div class="info-card-title">
-                <span>☀️ Energía Solar</span>
-                <span class="badge-mini badge-ok">Proyecto 2027</span>
+                <span>3. Transición Solar</span>
+                <span class="badge-mini badge-ok">Ruta 2027</span>
               </div>
               <p class="info-card-text">
-                Estructuración técnica y financiera de nuestro <strong>sistema de energía solar fotovoltaica</strong> programado para 2027, reduciendo huella ambiental y costos eléctricos fijos a largo plazo.
+                Inicio de la estructuración técnica y financiera de nuestro <strong>sistema de energía solar fotovoltaica</strong> programado para 2027, optimizando huella ambiental y costos eléctricos fijos.
               </p>
             </div>
           </div>
         `
       },
       {
-        tag: 'ESTACIÓN 05 • PARTICIPACIÓN, RECURSOS Y PLAN ANUAL',
-        title: 'Voz de los Colaboradores, Ejecución del 98% y PTA',
-        badge: 'Participación Activa',
-        summary: 'El sistema creció gracias a la participación directa del equipo en la identificación de peligros, la labor constante de nuestros comités y el respaldo presupuestal.',
+        num: 8,
+        kind: 'entrada',
+        shortTitle: 'Participación y Consulta',
+        kpiHint: 'IPER • COPASST • CONVILAB',
+        tag: 'ENTRADA 08 DE 16 • CULTURA PARTICIPATIVA',
+        title: '8. Participación, Consulta y Recomendaciones para la Mejora',
+        badge: 'Equipos Activos',
+        summary: 'Involucramiento directo de los trabajadores en la identificación de peligros y funcionamiento activo de nuestros comités.',
         renderHtml: () => `
           <div class="cards-2col">
             <div class="info-card">
               <div class="info-card-title">
-                <span>Participación, IPER y Comités</span>
-                <span class="badge-mini badge-ok">Trabajo en Equipo</span>
+                <span>Logros de Participación 2026</span>
+                <span class="badge-mini badge-ok">Ejecutado</span>
               </div>
               <p class="info-card-text">
-                • <strong>Matriz de Peligros (IPER):</strong> Actualizada en noviembre de 2026 con participación directa de trabajadores operativos y administrativos.<br/>
-                • <strong>COPASST y CONVILAB:</strong> Reuniones ordinarias y sesiones preventivas ejecutadas conforme al plan anual.<br/>
-                • <strong>Oportunidad clave de cultura:</strong> Seguir fortaleciendo el <strong>reporte oportuno de actos y condiciones inseguras</strong> en la operación diaria.
+                • <strong>Actualización Matriz IPER (Noviembre 2026):</strong> Participación directa de los trabajadores operativos y administrativos validando controles y percepción de riesgos.<br/>
+                • <strong>COPASST:</strong> Reuniones ordinarias realizadas regularmente cumpliendo su plan de trabajo.<br/>
+                • <strong>CONVILAB:</strong> Sesiones programadas ejecutadas cumpliendo su rol preventivo frente a conductas de acoso.
               </p>
             </div>
-
             <div class="info-card">
               <div class="info-card-title">
-                <span>Plan de Trabajo (PTA) &amp; Presupuesto</span>
-                <span class="badge-mini badge-cyan">98% Recursos</span>
+                <span>Recomendaciones y Prioridades 2027</span>
+                <span class="badge-mini badge-cyan">Proyección</span>
               </div>
+              <p class="info-card-text">
+                • <strong>COPASST:</strong> Programar, planificar y ejecutar la <strong>Semana de la Salud 2027</strong>.<br/>
+                • <strong>CONVILAB:</strong> Dar continuidad y prioridad a las recomendaciones derivadas del informe de evaluación de <strong>riesgo psicosocial</strong>, interviniendo los factores identificados.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 9,
+        kind: 'entrada',
+        shortTitle: 'Requisitos Legales',
+        kpiHint: '100% (608 SST + 130 Amb.)',
+        tag: 'ENTRADA 09 DE 16 • BLINDAJE NORMATIVO',
+        title: '9. Estado de Cumplimiento y Cambios de Requisitos Legales',
+        badge: '100% Cumplimiento',
+        summary: 'Verificación rigurosa y cumplimiento integral de la totalidad de normas identificadas en Seguridad, Salud en el Trabajo y Medio Ambiente.',
+        renderHtml: () => `
+          <div class="cards-2col">
+            <div class="info-card">
               <div class="bar-row">
                 <div class="bar-meta">
-                  <span>PTA I Semestre (24 de 24 actividades)</span>
+                  <span>Matriz Legal SST (608 de 608 requisitos identificados)</span>
                   <span class="badge-mini badge-ok">100%</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+                <p class="info-card-text">Cumplimiento total de los requisitos legales y reglamentarios aplicables en SST durante 2026.</p>
               </div>
-
-              <div class="bar-row" style="margin-top:6px;">
+            </div>
+            <div class="info-card">
+              <div class="bar-row">
                 <div class="bar-meta">
-                  <span>PTA II Semestre (69 de 72 actividades al corte)</span>
-                  <span class="badge-mini badge-cyan">95,7%</span>
+                  <span>Matriz Legal Ambiental (130 de 130 normas identificadas)</span>
+                  <span class="badge-mini badge-ok">100%</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:95.7%;"></div></div>
-              </div>
-
-              <div class="bar-row" style="margin-top:6px;">
-                <div class="bar-meta">
-                  <span>Ejecución Presupuestal Anual SIG (40% Sem 1 → 157% Sem 2)</span>
-                  <span class="badge-mini badge-ok">98% Total</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill gold" style="width:98%;"></div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+                <p class="info-card-text">Cumplimiento del 100% de la normatividad ambiental vigente aplicable a nuestras operaciones.</p>
               </div>
             </div>
           </div>
         `
       },
       {
-        tag: 'ESTACIÓN 06 • PROYECCIÓN E INNOVACIÓN',
-        title: 'Plan de Acción Resultante y Prioridades 2027',
-        badge: 'Futuro Cercano y Sostenible',
-        summary: 'En 2027 damos un salto hacia la innovación digital, la sostenibilidad energética y el bienestar integral de todo nuestro equipo humano.',
+        num: 10,
+        kind: 'entrada',
+        shortTitle: 'Suficiencia de Recursos',
+        kpiHint: '98% Ejecución Anual',
+        tag: 'ENTRADA 10 DE 16 • RESPALDO FINANCIERO Y TÉCNICO',
+        title: '10. Suficiencia y Ejecución de Recursos del Sistema',
+        badge: '98% Ejecutado en 2026',
+        summary: 'La aceleración ejecutada en el segundo semestre permitió aprovechar el remanente inicial y cerrar el año con un 98% de ejecución presupuestal total.',
         renderHtml: () => `
-          <div class="cards-3col" style="margin-bottom:14px;">
+          <div class="info-card">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>Primer Semestre 2026 (Transición directiva HSEQ)</span>
+                <span class="badge-mini badge-gap">40% Ejecutado</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill gold" style="width:40%;"></div></div>
+            </div>
+            <div class="bar-row" style="margin-top:10px;">
+              <div class="bar-meta">
+                <span>Segundo Semestre 2026 (Aceleración + aprovechamiento de remanente)</span>
+                <span class="badge-mini badge-cyan">157% sobre meta semestral</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+            </div>
+            <div class="bar-row" style="margin-top:10px;">
+              <div class="bar-meta">
+                <span>Consolidado Anual 2026 del Sistema Integrado</span>
+                <span class="badge-mini badge-ok">98% Ejecución Total</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:98%;"></div></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 11,
+        kind: 'entrada',
+        shortTitle: 'Plan de Trabajo Anual',
+        kpiHint: '100% Sem 1 • 95,7% Sem 2',
+        tag: 'ENTRADA 11 DE 16 • CRONOGRAMA DE GESTIÓN',
+        title: '11. Revisión del Plan de Trabajo Anual (PTA)',
+        badge: '93 de 96 Actividades',
+        summary: 'Ejecución disciplinada de las actividades programadas en ambos semestres del año.',
+        renderHtml: () => `
+          <div class="cards-2col">
+            <div class="info-card">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>I Semestre 2026 (24 de 24 actividades ejecutadas)</span>
+                  <span class="badge-mini badge-ok">100% Cumplido</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+                <p class="info-card-text">Ejecución completa de la totalidad de actividades planificadas para la primera mitad del año.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>II Semestre 2026 (69 de 72 actividades al corte)</span>
+                  <span class="badge-mini badge-cyan">95,7% Avance</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:95.7%;"></div></div>
+                <p class="info-card-text">Alto nivel de cumplimiento cronológico con solo 3 actividades en fase final de cierre de vigencia.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 12,
+        kind: 'entrada',
+        shortTitle: 'Eficacia de Estrategias',
+        kpiHint: '4 Frentes + Reto Reporte',
+        tag: 'ENTRADA 12 DE 16 • EVALUACIÓN PROACTIVA',
+        title: '12. Eficacia de las Estrategias Implementadas',
+        badge: 'Estrategias Validadas',
+        summary: 'Evaluación integral de los mecanismos de control, monitoreo legal y participación preventiva desplegados durante 2026.',
+        renderHtml: () => `
+          <div class="cards-2col">
             <div class="info-card">
               <div class="info-card-title">
-                <span>1. Adopción Corporativa IA</span>
-                <span class="badge-mini badge-cyan">Enero 2027</span>
+                <span>Fortalezas Estratégicas Consolidadas</span>
+                <span class="badge-mini badge-ok">Alta Eficacia</span>
               </div>
               <p class="info-card-text">
-                Adquisición de licencias corporativas de Inteligencia Artificial para estandarizar informes, agilizar análisis normativo y automatizar procesos en todas las áreas.
+                • <strong>Objetivos Estratégicos:</strong> 97,83% global (4 frentes críticos al 100%).<br/>
+                • <strong>Reconocimientos y Compromisos Previos:</strong> 100% de eficacia frente a compromisos de la revisión anterior.<br/>
+                • <strong>Blindaje Normativo Ágil:</strong> Revisión de 9 políticas (mayo) e integración oportuna del Decreto 1040 (noviembre).
               </p>
             </div>
-
             <div class="info-card">
               <div class="info-card-title">
-                <span>2. Micro-Learning 60s</span>
-                <span class="badge-mini badge-cyan">Febrero 2027</span>
+                <span>Oportunidad Clave en Cultura Preventiva</span>
+                <span class="badge-mini badge-gap">Foco 2027</span>
               </div>
               <p class="info-card-text">
-                Evolución del Plan de Sensibilización del SIG a cápsulas dinámicas de video de máximo 60 segundos apoyadas con IA y un <strong>Dashboard mensual visual</strong> de logros.
-              </p>
-            </div>
-
-            <div class="info-card">
-              <div class="info-card-title">
-                <span>3. Hoja de Ruta Solar</span>
-                <span class="badge-mini badge-ok">Junio 2027</span>
-              </div>
-              <p class="info-card-text">
-                Continuar la implementación del <strong>sistema solar fotovoltaico</strong> para reducir nuestra huella de carbono y optimizar costos operativos.
+                El COPASST, el CONVILAB y la actualización participativa de la Matriz IPER operan de forma efectiva. Como oportunidad clave para fortalecer aún más el autocuidado, debemos <strong>impulsar la participación activa de todos en el reporte oportuno de actos y condiciones inseguras</strong> en la operación diaria.
               </p>
             </div>
           </div>
-
+        `
+      },
+      {
+        num: 13,
+        kind: 'entrada',
+        shortTitle: 'Capacidad del Sistema',
+        kpiHint: 'Alineado a la Operación',
+        tag: 'ENTRADA 13 DE 16 • SOLIDEZ CORPORATIVA',
+        title: '13. Capacidad del Sistema para Satisfacer Necesidades Globales',
+        badge: 'Sistema Maduro y Ágil',
+        summary: 'La Alta Gerencia confirma la plena capacidad del Sistema SSTA para respaldar las necesidades estratégicas, operativas, aeronáuticas y contractuales de SIS Aviación.',
+        renderHtml: () => `
+          <div class="cards-3col">
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Competitividad</span>
+                <span class="badge-mini badge-ok">100% Cliente</span>
+              </div>
+              <p class="info-card-text">
+                Pleno respaldo a contratos y mercados de alta exigencia técnica con 100% en excelencia y satisfacción del cliente.
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Control de Riesgos</span>
+                <span class="badge-mini badge-cyan">97,83% Global</span>
+              </div>
+              <p class="info-card-text">
+                Protección efectiva de las personas, el ambiente y la seguridad operacional aeronáutica mediante controles IPER actualizados.
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Agilidad Legal</span>
+                <span class="badge-mini badge-ok">100% Vigente</span>
+              </div>
+              <p class="info-card-text">
+                Capacidad comprobada para anticipar y asimilar cambios regulatorios críticos como el Decreto 1040.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 14,
+        kind: 'entrada',
+        shortTitle: 'Rehabilitación de Salud',
+        kpiHint: '0 Casos Requeridos',
+        tag: 'ENTRADA 14 DE 16 • REINCORPORACIÓN Y SALUD',
+        title: '14. Programas de Rehabilitación de la Salud',
+        badge: '0 Casos Activos',
+        summary: 'Verificación de casos de rehabilitación funcional, reincorporación o reubicación laboral durante el periodo.',
+        renderHtml: () => `
           <div class="info-card">
             <div class="info-card-title">
-              <span>Prioridades de Bienestar con Nuestros Comités 2027</span>
-              <span class="badge-mini badge-ok">Gente que se Cuida</span>
+              <span>Estado de Rehabilitación, Reincorporación y Reubicación</span>
+              <span class="badge-mini badge-ok">Sin Casos en 2026</span>
             </div>
             <p class="info-card-text">
-              • <strong>COPASST:</strong> Planificar y vivir juntos la <strong>Semana de la Salud 2027</strong>.<br/>
-              • <strong>CONVILAB:</strong> Priorizar e implementar las acciones derivadas de la evaluación de <strong>riesgo psicosocial</strong> para cuidar nuestro entorno laboral.
+              Durante la vigencia 2026 <strong>no se presentaron casos de trabajadores</strong> que hayan requerido ingreso o activación de programas de rehabilitación de la salud ni procesos de reincorporación o reubicación laboral.
             </p>
+          </div>
+        `
+      },
+      {
+        num: 15,
+        kind: 'entrada',
+        shortTitle: 'Ausentismo Laboral SST',
+        kpiHint: '0 Días SST • 99% Asistencia',
+        tag: 'ENTRADA 15 DE 16 • INDICADOR DE ASISTENCIA',
+        title: '15. Ausentismo Laboral por Causas Asociadas a SST',
+        badge: '0 Días Perdidos por SST',
+        summary: 'Cero ausentismo derivado de riesgos laborales y un sobresaliente 99% de asistencia global anual en toda la organización.',
+        renderHtml: () => `
+          <div class="cards-2col">
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Ausentismo Asociado a SST</span>
+                <span class="badge-mini badge-ok">0 Días</span>
+              </div>
+              <p class="info-card-text">
+                Durante 2026 <strong>no se presentó ningún día de ausentismo laboral</strong> relacionado con causas de Seguridad y Salud en el Trabajo (accidentalidad o enfermedad laboral), reflejando la eficacia de los controles preventivos.
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Origen Común y Asistencia Anual</span>
+                <span class="badge-mini badge-cyan">99% Asistencia</span>
+              </div>
+              <p class="info-card-text">
+                En octubre se registraron únicamente <strong>9 días por causas de origen común</strong> (7 días por licencia de luto y 2 días por incapacidad general), alcanzando un <strong>99% de asistencia total anual</strong> que supera la meta del periodo.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 16,
+        kind: 'entrada',
+        shortTitle: 'Inspecciones en Campo',
+        kpiHint: '100% Cobertura • 0% Recurr.',
+        tag: 'ENTRADA 16 DE 16 • VERIFICACIÓN OPERATIVA',
+        title: '16. Resultados del Programa de Inspecciones',
+        badge: '0% Recurrencia',
+        summary: 'Enfoque preventivo y verificación constante en campo cubriendo seguridad, salud en el trabajo y gestión ambiental durante los cuatro trimestres.',
+        renderHtml: () => `
+          <div class="cards-2col">
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Cobertura Trimestral y Hallazgos Cerrados</span>
+                <span class="badge-mini badge-ok">100% Programa</span>
+              </div>
+              <p class="info-card-text">
+                • <strong>100% de cobertura y cumplimiento</strong> en el I, II, III y IV trimestre de 2026.<br/>
+                • <strong>III Trimestre (ARL y Puntos Ecológicos):</strong> Los <strong>17 hallazgos identificados</strong> (16 de inspección ARL + 1 en puntos ecológicos) fueron cerrados en su totalidad dentro del mismo trimestre (<strong>100% eficacia</strong>).
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">
+                <span>Inspección Gerencial RESPEL y Recurrencia</span>
+                <span class="badge-mini badge-cyan">0% Recurrencia</span>
+              </div>
+              <p class="info-card-text">
+                • <strong>Cuarto RESPEL y dique IBC (II Trimestre):</strong> Por complejidad de obra civil, la Gerencia reprogramó su adecuación para cierre de año, ubicando la eficacia global de seguimiento en <strong>92%</strong>.<br/>
+                • <strong>Solidez de controles:</strong> Durante todo 2026 se mantuvo <strong>0% de recurrencia</strong> en hallazgos de inspecciones.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: 17,
+        kind: 'salida',
+        shortTitle: 'Plan de Acción 2027',
+        kpiHint: 'Salida • 3 Proyectos Clave',
+        tag: 'ESTACIÓN 17 (SALIDA OFICIAL) • RUTA ESTRATÉGICA 2027',
+        title: '17. Plan de Acción Resultante para la Vigencia 2027',
+        badge: 'Salida de Dirección',
+        summary: 'Como salida oficial de la Revisión por la Dirección, se aprueban tres acciones transformadoras en innovación con Inteligencia Artificial, comunicación ágil y transición energética solar:',
+        renderHtml: () => `
+          <div class="cards-3col">
+            <div class="info-card" style="border-color:rgba(0,229,255,0.35);">
+              <div class="info-card-title">
+                <span>1. Plan de Adopción IA</span>
+                <span class="badge-mini badge-cyan">Enero 2027</span>
+              </div>
+              <p class="info-card-text">
+                Adquirir licencias corporativas de Inteligencia Artificial para estandarizar la redacción de informes, análisis normativo y automatización de procesos en todas las áreas.<br/>
+                <strong style="color:var(--accent-cyan);">Responsable:</strong> Dirección HSEQ / Gerencia.
+              </p>
+            </div>
+            <div class="info-card" style="border-color:rgba(212,175,55,0.4);">
+              <div class="info-card-title">
+                <span>2. Micro-Learning 60s</span>
+                <span class="badge-mini badge-gap">Febrero 2027</span>
+              </div>
+              <p class="info-card-text">
+                Migrar el Plan de Sensibilización a cápsulas de video de máximo 60 segundos apoyadas con IA y un <strong>Dashboard mensual de visualización de logros</strong>.<br/>
+                <strong style="color:var(--accent-gold);">Responsable:</strong> Dirección HSEQ.
+              </p>
+            </div>
+            <div class="info-card" style="border-color:rgba(16,185,129,0.4);">
+              <div class="info-card-title">
+                <span>3. Sistema Fotovoltaico</span>
+                <span class="badge-mini badge-ok">Junio 2027</span>
+              </div>
+              <p class="info-card-text">
+                Continuar con la hoja de ruta de implementación del sistema de energía solar fotovoltaica para reducir la huella de carbono y optimizar costos operativos.<br/>
+                <strong style="color:var(--accent-emerald);">Responsable:</strong> Dirección HSEQ / Gerencia.
+              </p>
+            </div>
           </div>
         `
       }
     ];
 
     let currentStation = 0;
+    let currentFilter = 'all';
     const visitedStations = new Set([0]);
+
+    function renderStationsGrid() {
+      const grid = document.getElementById('stations-grid');
+      if (!grid) return;
+
+      grid.innerHTML = STATIONS.map((st, idx) => {
+        if (currentFilter !== 'all' && st.kind !== currentFilter) return '';
+        const isVisited = visitedStations.has(idx);
+        const isActive = idx === currentStation;
+        const isSalida = st.kind === 'salida';
+        const numLabel = isSalida
+          ? 'Salida 17'
+          : `Entrada ${String(st.num).padStart(2, '0')}`;
+
+        return `
+          <button
+            type="button"
+            id="st-btn-${idx}"
+            class="station-btn ${isSalida ? 'is-salida' : ''} ${isActive ? 'active' : ''} ${isVisited ? 'visited' : ''}"
+            onclick="selectStation(${idx}, true)"
+          >
+            <div class="station-top">
+              <span class="station-num">${numLabel}</span>
+              <span class="station-check">${isVisited ? '✓' : st.num}</span>
+            </div>
+            <div class="station-name">${st.shortTitle}</div>
+            <div class="station-kpi-hint">${st.kpiHint}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterStations(mode) {
+      currentFilter = mode;
+      ['all', 'entradas', 'salida'].forEach(id => {
+        const el = document.getElementById(`flt-${id}`);
+        if (el) el.classList.remove('active');
+      });
+      const activeBtnId = mode === 'all' ? 'flt-all' : mode === 'entrada' ? 'flt-entradas' : 'flt-salida';
+      const activeBtn = document.getElementById(activeBtnId);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (mode === 'salida') {
+        selectStation(16, true);
+      } else if (mode === 'entrada' && currentStation === 16) {
+        selectStation(0, false);
+      } else {
+        renderStationsGrid();
+      }
+    }
 
     function updateFlightProgress() {
       const count = visitedStations.size;
@@ -2108,186 +2739,233 @@
       if (fill) fill.style.width = pct + '%';
       if (label) {
         label.textContent = count === STATIONS.length
-          ? '6 / 6 ¡Recorrido Completo! 🚁'
-          : `${count} / 6 Estaciones`;
+          ? '17 / 17 ¡Bitácora Completa! 🚁'
+          : `${count} / 17 Estaciones`;
       }
     }
 
-    function selectStation(index) {
+    function selectStation(index, shouldScroll) {
       currentStation = index;
       visitedStations.add(index);
-
-      STATIONS.forEach((_, idx) => {
-        const btn = document.getElementById(`st-btn-${idx}`);
-        if (!btn) return;
-        btn.classList.toggle('active', idx === index);
-        if (visitedStations.has(idx)) {
-          btn.classList.add('visited');
-          const chk = btn.querySelector('.station-check');
-          if (chk) chk.textContent = '✓';
-        }
-      });
+      renderStationsGrid();
 
       const st = STATIONS[index];
       const stage = document.getElementById('cockpit-stage');
       const prevIdx = (index - 1 + STATIONS.length) % STATIONS.length;
       const nextIdx = (index + 1) % STATIONS.length;
+      const isSalida = st.kind === 'salida';
 
       stage.style.animation = 'none';
       void stage.offsetWidth;
       stage.style.animation = 'fadeStage 0.28s ease';
+      stage.style.borderColor = isSalida ? 'var(--accent-gold)' : 'var(--border-strong)';
 
       stage.innerHTML = `
         <div class="stage-header">
           <div>
-            <span class="brand-eyebrow">${st.tag}</span>
+            <span class="brand-eyebrow" style="${isSalida ? 'color:var(--accent-gold);' : ''}">${st.tag}</span>
             <h3 class="stage-title">${st.title}</h3>
           </div>
-          <span class="status-pill emerald">${st.badge}</span>
+          <span class="status-pill ${isSalida ? 'gold' : 'emerald'}">${st.badge}</span>
         </div>
         <p class="stage-summary">${st.summary}</p>
         ${st.renderHtml()}
         <div class="stage-footer-nav">
-          <button type="button" class="btn-nav-step" onclick="selectStation(${prevIdx})">
-            ← Estación Anterior
+          <button type="button" class="btn-nav-step" onclick="selectStation(${prevIdx}, true)">
+            ← Punto ${STATIONS[prevIdx].num}
           </button>
-          <span style="font-size:11px; color:var(--text-muted); font-weight:600;">
-            Estación ${index + 1} de ${STATIONS.length}
+          <span style="font-size:11px; color:var(--text-muted); font-weight:700;">
+            ${isSalida ? 'Salida Final (Punto 17 de 17)' : `Entrada ${st.num} de 16`}
           </span>
-          <button type="button" class="btn-nav-step" onclick="selectStation(${nextIdx})">
-            Siguiente Estación →
+          <button type="button" class="btn-nav-step" onclick="selectStation(${nextIdx}, true)">
+            Punto ${STATIONS[nextIdx].num} →
           </button>
         </div>
       `;
 
       updateFlightProgress();
+
+      if (shouldScroll) {
+        if (isSalida) playSound('salida');
+        const rect = stage.getBoundingClientRect();
+        if (rect.top < 90 || rect.top > window.innerHeight * 0.62) {
+          stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
       if (visitedStations.size === STATIONS.length && !window.__celebratedAllStations) {
         window.__celebratedAllStations = true;
-        launchConfetti(55);
+        launchConfetti(65);
       }
     }
 
-    /* 3. MINI-JUEGO INTERACTIVO ("RETO RELÁMPAGO SSTA 2026") */
-    const QUIZ_QUESTIONS = [
-      {
-        q: '¿Cuál fue nuestro cumplimiento global frente a los Objetivos SSTA en 2026 y cuántos requisitos legales cumplimos?',
-        options: [
-          '97,83% en Objetivos SSTA y 100% de cumplimiento legal (608 normas SST y 130 ambientales).',
-          '80% en Objetivos SSTA y 50% de la matriz legal.',
-          'Solo evaluamos normas de oficina sin gestión ambiental.'
-        ],
-        correct: 0,
-        feedback: '¡Exacto! Alcanzamos 97,83% en objetivos SSTA (4 de 6 al 100%) y cumplimos el 100% de los 608 requisitos SST y 130 ambientales.'
-      },
-      {
-        q: '¿Qué oportunidad clave tenemos todos los colaboradores para fortalecer aún más nuestra cultura preventiva en el día a día?',
-        options: [
-          'Reportar solo cuando ocurra una emergencia mayor.',
-          'Impulsar el reporte oportuno de actos y condiciones inseguras para detectar desviaciones a tiempo.',
-          'Dejar la seguridad únicamente en manos de las auditorías externas.'
-        ],
-        correct: 1,
-        feedback: '¡Muy bien! Tu reporte oportuno en campo o en oficina permite actuar a tiempo antes de que cualquier riesgo se materialice.'
-      },
-      {
-        q: '¿Cómo evolucionará nuestra sensibilización del SIG y sostenibilidad en 2027?',
-        options: [
-          'Con cápsulas dinámicas de micro-learning (videos de máx. 60s con IA), dashboard mensual, Semana de la Salud y ruta solar fotovoltaica.',
-          'Con manuales impresos extensos sin herramientas digitales.',
-          'Sin actividades de comités ni proyectos ambientales.'
-        ],
-        correct: 0,
-        feedback: '¡Excelente! En 2027 avanzamos con micro-learning de 60 segundos, adopción corporativa de IA, energía solar fotovoltaica y Semana de la Salud.'
-      }
-    ];
-
-    let quizIdx = 0;
-    let quizScore = 0;
-
-    function renderQuiz() {
-      const container = document.getElementById('quiz-body');
-      const pill = document.getElementById('quiz-progress-pill');
-      if (!container) return;
-
-      if (quizIdx >= QUIZ_QUESTIONS.length) {
-        pill.textContent = '¡Misión Completada!';
-        container.innerHTML = `
-          <div class="info-card" style="text-align:center; align-items:center; padding:24px 16px;">
-            <div style="font-size:2rem;">🚁🏆</div>
-            <h4 style="font-family:var(--font-heading); font-size:1.15rem; font-weight:900; text-transform:uppercase;">
-              ¡Insignia Tripulación Segura Desbloqueada! (${quizScore}/${QUIZ_QUESTIONS.length})
-            </h4>
-            <p class="info-card-text" style="max-width:520px;">
-              Gracias por ser parte activa de nuestros resultados 2026. Antes de cerrar, asegúrate de leer el mensaje especial de agradecimiento preparado para todo el equipo.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:8px;">
-              <button type="button" class="btn-primary-gold" onclick="openGratitudeModal(true)">
-                Abrir Mensaje de Agradecimiento 2026–2027
-              </button>
-              <button type="button" class="btn-secondary-cyan" onclick="resetQuiz()">
-                Jugar de Nuevo
-              </button>
-            </div>
-          </div>
-        `;
-        launchConfetti(80);
-        return;
-      }
-
-      const item = QUIZ_QUESTIONS[quizIdx];
-      pill.textContent = `Pregunta ${quizIdx + 1} de ${QUIZ_QUESTIONS.length}`;
-      const letters = ['A', 'B', 'C'];
-
-      container.innerHTML = `
-        <p style="font-weight:700; font-size:0.95rem; margin-bottom:12px; color:var(--text-primary);">
-          ${item.q}
-        </p>
-        <div style="display:flex; flex-direction:column; gap:9px;">
-          ${item.options.map((opt, i) => `
-            <button type="button" class="quiz-option" onclick="answerQuiz(${i}, this)">
-              <span class="quiz-letter">${letters[i]}</span>
-              <span>${opt}</span>
-            </button>
-          `).join('')}
-        </div>
-        <div id="quiz-feedback-box" class="copilot-answer hidden" style="margin-top:12px;"></div>
+    /* 3. TABLERO GRÁFICO INTERACTIVO SSTA 2026 (SVG PURO / CERO LIBRERÍAS) */
+    function buildSvgRing(percent, labelTop, subText, strokeColor, size = 156) {
+      const r = 56;
+      const c = 2 * Math.PI * r;
+      const offset = c - (Math.min(100, percent) / 100) * c;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 140 140" role="img" aria-label="${labelTop}">
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--track-bg)" stroke-width="12" />
+          <circle
+            cx="70" cy="70" r="${r}"
+            fill="none"
+            stroke="${strokeColor}"
+            stroke-width="12"
+            stroke-linecap="round"
+            stroke-dasharray="${c.toFixed(1)}"
+            stroke-dashoffset="${offset.toFixed(1)}"
+            transform="rotate(-90 70 70)"
+          />
+          <text x="70" y="67" text-anchor="middle" fill="var(--text-primary)" font-family="Montserrat, sans-serif" font-weight="900" font-size="20">${labelTop}</text>
+          <text x="70" y="86" text-anchor="middle" fill="var(--text-muted)" font-family="Poppins, sans-serif" font-weight="600" font-size="9.5">${subText}</text>
+        </svg>
       `;
     }
 
-    function answerQuiz(selected, btnEl) {
-      const item = QUIZ_QUESTIONS[quizIdx];
-      const buttons = document.querySelectorAll('#quiz-body .quiz-option');
-      buttons.forEach(b => (b.disabled = true));
+    function renderAnalyticsTab(tab) {
+      ['objetivos', 'ejecucion', 'blindaje'].forEach(id => {
+        const btn = document.getElementById(`ctab-${id}`);
+        if (btn) btn.classList.toggle('active', id === tab);
+      });
 
-      if (selected === item.correct) {
-        btnEl.classList.add('correct');
-        quizScore++;
+      const vp = document.getElementById('analytics-viewport');
+      if (!vp) return;
+
+      if (tab === 'objetivos') {
+        const objs = [
+          { name: '1. Excelencia y satisfacción cliente', meta: '16,00%', real: '16,00%', pct: 100, ok: true },
+          { name: '2. Gestión de peligros y riesgos', meta: '16,00%', real: '15,89%', pct: 99.3, ok: false },
+          { name: '3. Prevención de la contaminación', meta: '8,00%', real: '8,00%', pct: 100, ok: true },
+          { name: '4. Mejora continua y recursos', meta: '30,00%', real: '27,94%', pct: 93.1, ok: false },
+          { name: '5. Participación y cumplimiento legal', meta: '12,00%', real: '12,00%', pct: 100, ok: true },
+          { name: '6. Prevención incidentes y autocuidado', meta: '18,00%', real: '18,00%', pct: 100, ok: true }
+        ];
+
+        vp.innerHTML = `
+          <div class="analytics-grid">
+            <div class="donut-showcase">
+              ${buildSvgRing(97.83, '97,83%', 'CUMPLIMIENTO', 'var(--accent-cyan)', 170)}
+              <div style="font-family:var(--font-heading); font-size:13px; font-weight:900; text-transform:uppercase;">
+                Objetivos SSTA 2026
+              </div>
+              <p class="info-card-text" style="font-size:12px;">
+                <strong>4 de los 6 objetivos</strong> alcanzaron el <strong>100%</strong> de su ponderación meta establecida.
+              </p>
+            </div>
+            <div class="chart-bars-panel">
+              <div style="font-family:var(--font-heading); font-size:12px; font-weight:800; text-transform:uppercase; color:var(--accent-cyan);">
+                Comparativo Ponderación Meta vs. Alcanzado
+              </div>
+              ${objs.map(o => `
+                <div class="bar-row">
+                  <div class="bar-meta">
+                    <span>${o.name}</span>
+                    <span class="badge-mini ${o.ok ? 'badge-ok' : 'badge-gap'}">${o.real} / ${o.meta}</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill ${o.ok ? '' : 'gold'}" style="width:${o.pct}%;"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'ejecucion') {
+        vp.innerHTML = `
+          <div class="cards-2col">
+            <div class="chart-bars-panel">
+              <div style="font-family:var(--font-heading); font-size:12px; font-weight:800; text-transform:uppercase; color:var(--accent-cyan);">
+                Cobertura Trimestral de Inspecciones y Plan Anual
+              </div>
+              <div class="vbar-columns">
+                <div class="vbar-col">
+                  <span class="vbar-val">100%</span>
+                  <div class="vbar-pillar" style="height:100%;"></div>
+                  <span class="vbar-lbl">PTA Sem. I<br/>(24/24)</span>
+                </div>
+                <div class="vbar-col">
+                  <span class="vbar-val">95,7%</span>
+                  <div class="vbar-pillar" style="height:95.7%;"></div>
+                  <span class="vbar-lbl">PTA Sem. II<br/>(69/72)</span>
+                </div>
+                <div class="vbar-col">
+                  <span class="vbar-val">100%</span>
+                  <div class="vbar-pillar" style="height:100%;"></div>
+                  <span class="vbar-lbl">Inspecciones<br/>(4 Trim.)</span>
+                </div>
+                <div class="vbar-col">
+                  <span class="vbar-val">98%</span>
+                  <div class="vbar-pillar gold" style="height:98%;"></div>
+                  <span class="vbar-lbl">Presupuesto<br/>Anual</span>
+                </div>
+              </div>
+              <p class="info-card-text" style="font-size:12px;">
+                En el III Trimestre se cerraron <strong>17 de 17 hallazgos (100%)</strong> dentro del mismo periodo y se mantuvo <strong>0% de recurrencia</strong> en todo el año.
+              </p>
+            </div>
+
+            <div class="chart-bars-panel" style="justify-content:center;">
+              <div style="font-family:var(--font-heading); font-size:12px; font-weight:800; text-transform:uppercase; color:var(--accent-gold);">
+                Dinámica de Recursos y Acciones 2026
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Ejecución Presupuestal Consolidada (40% S1 → 157% S2)</span>
+                  <span class="badge-mini badge-ok">98% Anual</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:98%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Eficacia en Seguimiento de Hallazgos Inspecciones</span>
+                  <span class="badge-mini badge-cyan">92% Global</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill gold" style="width:92%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Eficacia de Acciones Correctivas y Preventivas</span>
+                  <span class="badge-mini badge-cyan">90% Eficacia</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Cierre Acciones Auditoría RUC Anterior (4 de 4)</span>
+                  <span class="badge-mini badge-ok">100% Cerradas</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+              </div>
+            </div>
+          </div>
+        `;
       } else {
-        btnEl.classList.add('wrong');
-        if (buttons[item.correct]) buttons[item.correct].classList.add('correct');
-      }
-
-      const fb = document.getElementById('quiz-feedback-box');
-      if (fb) {
-        fb.classList.remove('hidden');
-        fb.innerHTML = `
-          <div><strong>${selected === item.correct ? '✅ ¡Correcto!' : '💡 Dato clave:'}</strong> ${item.feedback}</div>
-          <button type="button" class="btn-secondary-cyan" style="margin-top:10px; min-height:38px; padding:8px 14px;" onclick="nextQuizQuestion()">
-            ${quizIdx + 1 < QUIZ_QUESTIONS.length ? 'Siguiente Pregunta →' : 'Ver Resultado Final →'}
-          </button>
+        vp.innerHTML = `
+          <div class="rings-grid">
+            <div class="ring-mini-card">
+              ${buildSvgRing(100, '608/608', '100% SST', 'var(--accent-emerald)', 128)}
+              <div style="font-family:var(--font-heading); font-size:11.5px; font-weight:800; text-transform:uppercase;">Requisitos SST</div>
+              <p class="info-card-text" style="font-size:11px;">Cumplimiento total de la matriz legal SST.</p>
+            </div>
+            <div class="ring-mini-card">
+              ${buildSvgRing(100, '130/130', '100% AMB.', 'var(--accent-cyan)', 128)}
+              <div style="font-family:var(--font-heading); font-size:11.5px; font-weight:800; text-transform:uppercase;">Normas Ambientales</div>
+              <p class="info-card-text" style="font-size:11px;">Ley 2173, ruido aeronáutico y control ambiental.</p>
+            </div>
+            <div class="ring-mini-card">
+              ${buildSvgRing(99, '99%', 'ASISTENCIA', 'var(--accent-gold)', 128)}
+              <div style="font-family:var(--font-heading); font-size:11.5px; font-weight:800; text-transform:uppercase;">Asistencia Anual</div>
+              <p class="info-card-text" style="font-size:11px;">0 días perdidos por causas asociadas a SST.</p>
+            </div>
+            <div class="ring-mini-card">
+              ${buildSvgRing(100, '0 CASOS', 'SALUD 100%', 'var(--accent-purple)', 128)}
+              <div style="font-family:var(--font-heading); font-size:11.5px; font-weight:800; text-transform:uppercase;">Enfermedad Laboral</div>
+              <p class="info-card-text" style="font-size:11px;">0 enfermedades laborales y 0 casos de rehabilitación.</p>
+            </div>
+          </div>
         `;
       }
-    }
-
-    function nextQuizQuestion() {
-      quizIdx++;
-      renderQuiz();
-    }
-
-    function resetQuiz() {
-      quizIdx = 0;
-      quizScore = 0;
-      renderQuiz();
     }
 
     /* 4. ASISTENTE INTERACTIVO "COPILOTO SSTA" (0 LATENCIA / ESTILO CHECKOUT) */
@@ -2301,10 +2979,10 @@
       const box = document.getElementById('copilot-answer');
       if (!box) return;
       const answers = {
-        logros: '<strong>Hitos 2026:</strong> Logramos <strong>97,83%</strong> en Objetivos SSTA, certificaciones internacionales <strong>ISO 9001:2015 e ISO 14001:2015</strong>, segunda renovación del <strong>RUC al 100%</strong> y cumplimiento del <strong>100%</strong> legal (608 normas SST y 130 ambientales).',
-        salud: '<strong>Cuidado del Equipo:</strong> Cerramos con <strong>0 enfermedades laborales</strong>, <strong>0 días de ausentismo por causas SST</strong>, <strong>99% de asistencia anual</strong>, 1 accidente laboral en agosto investigado con plan 100% cerrado y <strong>100% de cobertura en inspecciones</strong> sin recurrencia de hallazgos.',
+        logros: '<strong>Hitos SSTA 2026:</strong> Alcanzamos <strong>97,83%</strong> en Objetivos SSTA (4 de 6 metas al 100%), cerramos al <strong>100%</strong> los compromisos de revisiones previas y cumplimos el <strong>100%</strong> legal (608 requisitos SST y 130 normas ambientales).',
+        salud: '<strong>Cuidado del Equipo:</strong> Cerramos con <strong>0 enfermedades laborales</strong>, <strong>0 casos de rehabilitación</strong>, <strong>0 días de ausentismo por causas SST</strong>, <strong>99% de asistencia anual</strong> y <strong>100% de cobertura en inspecciones</strong> con 0% de recurrencia.',
         ambiente: '<strong>Gestión Ambiental:</strong> Cumplimos la <strong>Ley 2173</strong> con siembra de árboles, medimos nuestra huella de carbono, mantuvimos actualizados los certificados de ruido de motores de las aeronaves y estructuramos el proyecto de <strong>energía solar fotovoltaica para 2027</strong>.',
-        futuro: '<strong>Ruta 2027:</strong><br/>• <em>Enero:</em> Licencias corporativas de IA.<br/>• <em>Febrero:</em> Micro-learning en videos de máx. 60 segundos + Dashboard mensual.<br/>• <em>Junio:</em> Avance del sistema solar fotovoltaico, más la <strong>Semana de la Salud 2027</strong> (COPASST) y gestión psicosocial (CONVILAB).',
+        futuro: '<strong>Salida Punto 17 (Plan 2027):</strong><br/>• <em>Enero:</em> Licencias corporativas de IA.<br/>• <em>Febrero:</em> Micro-learning en videos de máx. 60 segundos + Dashboard mensual.<br/>• <em>Junio:</em> Hoja de ruta solar fotovoltaica, junto con la <strong>Semana de la Salud 2027</strong> (COPASST) y seguimiento psicosocial (CONVILAB).',
         aporte: '<strong>Tu rol es protagonista:</strong> Participando en pausas activas y cápsulas de 60s, cuidando a tu equipo y realizando el <strong>reporte oportuno de actos y condiciones inseguras</strong> en campo u oficina.'
       };
       box.innerHTML = answers[topic] || '';
@@ -2338,6 +3016,7 @@
     let confettiAnimating = false;
 
     function launchConfetti(amount = 55) {
+      playSound('confetti');
       const canvas = document.getElementById('confetti-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -2397,9 +3076,19 @@
 
     /* INICIALIZACIÓN INSTANTÁNEA */
     document.addEventListener('DOMContentLoaded', () => {
+      renderSoundIcon();
       renderThemeIcon();
-      selectStation(0);
-      renderQuiz();
+      selectStation(0, false);
+      renderAnalyticsTab('objetivos');
+
+      // Feedback sonoro automático en todos los botones y controles interactivos
+      document.addEventListener('click', (e) => {
+        const clickable = e.target.closest('button, a.btn-secondary-cyan');
+        if (!clickable || clickable.id === 'sound-toggle-btn') return;
+        if (performance.now() - lastSpecialSoundTime > 60) {
+          playSound('pop');
+        }
+      });
     });
   </script>
 </body>
