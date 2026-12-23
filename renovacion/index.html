@@ -1539,6 +1539,41 @@
                     selectPlan(planParam);
                 }
             });
+            function actualizarEnlaceWhatsAppManual() {
+                const linkWa = document.getElementById('btnTransferenciaRenovar');
+                if (!linkWa) return;
+
+                const nombre = (document.getElementById('nombre')?.value || 'Miembro VIP').trim();
+                const email = (document.getElementById('email')?.value || 'sin correo').trim().toLowerCase();
+                const oferta = ESTADO_REN.ofertaSeleccionada || {};
+                const planTxt = oferta.titulo || ESTADO_REN.selectedPlan || 'Membresía VIP';
+                const promoTxt = oferta.codigo_oferta || 'ESTANDAR';
+                const totalTxt = cop(oferta.precio_final || 500000);
+                const bannerTxt = (document.getElementById('texto-estado-vip')?.textContent || '').trim();
+                const fechaMatch = bannerTxt.match(/\d{4}-\d{2}-\d{2}/);
+                const limiteTxt = fechaMatch ? fechaMatch[0] : 'sin fecha límite';
+
+                const mensaje =
+                    'Hola Andrea, soy ' + nombre + ' (' + email + ') de GURU SST VIP. ' +
+                    'Quiero gestionar mi renovación manual por Nequi / Bancolombia. ' +
+                    'Opción vista: ' + planTxt + ' (' + totalTxt + ') | Código: ' + promoTxt + ' | Límite: ' + limiteTxt + '.';
+
+                linkWa.href =
+                    'https://api.whatsapp.com/send?phone=573196031884&text=' +
+                    encodeURIComponent(mensaje);
+            }
+
+            ['nombre', 'email'].forEach(function(id) {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', actualizarEnlaceWhatsAppManual);
+            });
+
+            const _pintarOriginal = pintarTarjetasYResumen;
+            pintarTarjetasYResumen = function() {
+                _pintarOriginal();
+                actualizarEnlaceWhatsAppManual();
+            };
+            actualizarEnlaceWhatsAppManual();
         })();
         const respuestasRen = {
     'vida-real': 'Al entrar con tu correo, el sistema consulta tu fecha actual de vencimiento y añade el nuevo periodo justo después.',
